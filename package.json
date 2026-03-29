@@ -1,0 +1,12 @@
+{
+  "name": "softvara-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "nodemailer": "^8.0.1"
+  }
+}
