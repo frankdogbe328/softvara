@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
   try {
     await transporter.sendMail({
       from: email,
-      to: process.env.RECEIVER_EMAIL || process.env.SMTP_USER,
+      to: process.env.RECEIVER_EMAIL || "softvara328@gmail.com",
       subject: `New Project Brief from ${firstName} ${lastName}`,
       text: mailText,
     });

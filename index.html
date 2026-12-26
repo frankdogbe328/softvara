@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Softvara Technologies"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"/>
 <style>
 :root{--blue:#2979FF;--blue-light:#5B9BFF;--blue-glow:rgba(41,121,255,0.25);--dark:#050810;--dark-2:#090D1A;--dark-3:#0E1525;--dark-4:#141C30;--border:rgba(41,121,255,0.15);--text:#E8EDF5;--text-muted:#8A94A8;--white:#FFFFFF;--heading:'Syne',sans-serif;--body:'DM Sans',sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -149,9 +149,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;margin
 .svc-hdr{max-width:600px;margin-bottom:60px}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .svc-card{background:var(--dark-2);padding:38px 34px;transition:background .3s;position:relative;overflow:hidden}
-.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
 .svc-card:hover{background:var(--dark-3)}
-.svc-card:hover::before{transform:scaleX(1)}
 .svc-ic{width:48px;height:48px;border-radius:10px;background:rgba(41,121,255,.1);border:1px solid rgba(41,121,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:24px;transition:all .3s}
 .svc-card:hover .svc-ic{background:rgba(41,121,255,.2);box-shadow:0 0 20px var(--blue-glow)}
 .svc-card h3{margin-bottom:12px;font-size:1.1rem}
@@ -389,9 +387,6 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
 .fc ul a{font-size:14px;color:var(--text-muted);transition:color .2s}
 .fc ul a:hover{color:var(--blue)}
 .fb2{border-top:1px solid var(--border);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.fsoc{display:flex;gap:10px}
-.sb{width:36px;height:36px;border-radius:8px;background:var(--dark-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;cursor:pointer;text-decoration:none;color:var(--text-muted)}
-.sb:hover{border-color:var(--blue);color:var(--blue)}
 
 /* WHATSAPP */
 .wa{position:fixed;bottom:28px;right:28px;z-index:999;width:60px;height:60px;border-radius:50%;background:#25D366;box-shadow:0 4px 24px rgba(37,211,102,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s,box-shadow .3s;text-decoration:none}
@@ -425,50 +420,553 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
 .hero-stats{gap:24px}
 .logos-row{gap:10px}
 }
+
+/* Human, editorial visual system */
+:root{
+  --blue:#76513b;
+  --blue-light:#9d7654;
+  --blue-glow:rgba(202,166,93,.24);
+  --dark:#f3f0e8;
+  --dark-2:#ede6d7;
+  --dark-3:#fbf8f0;
+  --dark-4:#e6dac0;
+  --border:rgba(69,49,32,.16);
+  --text:#2b241e;
+  --text-muted:#74695c;
+  --white:#201a16;
+  --gold:#c4a15a;
+  --gold-pale:#eadcb8;
+  --gold-glow:rgba(196,161,90,.22);
+  --heading:'Newsreader',Georgia,serif;
+  --body:'Manrope',sans-serif;
+}
+body{background:var(--dark);color:var(--text);font-size:15px}
+body::before{display:none}
+h1,h2,h3,h4{letter-spacing:-.025em}
+h1{font-size:clamp(3.7rem,7.5vw,7.2rem);line-height:.94;max-width:820px}
+h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1}
+nav{background:rgba(243,240,232,.94)!important;border-bottom-color:var(--border)}
+.nav-links a{font-size:13px}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.logo span{color:var(--blue)}
+.hamburger span{background:var(--text)}
+.btn{border-radius:2px;font-family:var(--body);letter-spacing:0}
+.btn-p{background:var(--text);color:#fff;box-shadow:none}
+.btn-p:hover{background:var(--blue);box-shadow:none}
+.btn-o{border-color:var(--border);color:var(--text)}
+.btn-o:hover{border-color:var(--text);color:var(--text);background:var(--dark-3)}
+.sl{font-family:var(--body);font-size:10px;color:var(--blue)}
+.sl::before{background:var(--blue)}
+.accent{color:var(--blue)}
+.ulw::after{display:none}
+.tt,.wa,.wa-tip,#preloader,#cookieBanner,#exitPopup{display:none!important}
+#btt{bottom:28px;border-radius:2px}
+
+#hero{min-height:720px;padding-top:120px;background:var(--dark)}
+.hgb{display:none}
+.orb{display:none}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.65fr);gap:56px;align-items:end}
+.hero-content{max-width:820px;animation:none}
+.hero-note{border-left:1px solid var(--border);padding:26px 0 8px 34px;margin-bottom:12px}
+.hero-note-top{display:flex;justify-content:space-between;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted)}
+.hero-note{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;row-gap:16px;padding:18px;margin-bottom:12px;background:var(--dark-3);border:1px solid var(--border)}
+.hero-note-top{grid-column:1/-1;font-size:9px}
+.vara-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;background:var(--dark-2);overflow:hidden}
+.vara-art::after{content:'';position:absolute;left:18%;right:18%;bottom:12px;height:1px;background:var(--border)}
+.vara-art svg{position:relative;z-index:1;width:110px;height:102px}
+.hero-note-content{align-self:center}
+.vara-name{font-family:var(--heading);font-size:1.7rem;line-height:1;color:var(--text)}
+.vara-name span{display:block;margin-top:5px;font-family:var(--body);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.hero-note-copy{font-family:var(--body);font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:10px}
+.hero-note-meta{grid-column:1/-1;display:grid;gap:16px;margin-top:0}
+.hero-note-meta div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:12px}
+.hero-note-meta span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted)}
+.hero-note-meta strong{font-size:12px;color:var(--text);text-align:right}
+.hero-note{box-shadow:0 14px 38px rgba(84,59,37,.08)}
+.hero-badge{display:none}
+.live-badge{border:0;border-left:2px solid var(--blue);border-radius:0;background:transparent;padding:4px 0 4px 12px;margin-bottom:28px}
+.hero-sub{max-width:620px;font-size:17px;margin-bottom:34px}
+.hero-actions{gap:10px}
+.hero-stats{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);gap:54px}
+.sn{font-family:var(--heading);font-size:3.2rem}
+.sn span{color:var(--text-muted)}
+.hero-scroll{display:none}
+
+.logos-wrap{background:var(--dark-3);border-color:var(--border)}
+.logos-lbl{text-align:left;color:var(--text-muted)}
+.logos-row{justify-content:flex-start}
+.lp{border:0;background:transparent;padding:10px 18px 10px 0}
+.lp-n{color:var(--text);font-family:var(--body);font-size:10px}
+.ticker{background:var(--text);border:0}
+.t-item{color:rgba(255,255,255,.62)}
+
+#services,#portfolio,#team,#faq,#cta,#contact{background:var(--dark)}
+#techstack,#pricing,#compare,#why,#cases,#sectors,#testi,#blog,#about{background:var(--dark-3)}
+.svc-grid{background:var(--border);border-color:var(--border);border-radius:0;counter-reset:service}
+.svc-card{counter-increment:service;background:var(--dark-3);border-radius:0;transition:background .3s,box-shadow .3s;isolation:isolate}
+.svc-card::before{content:"0" counter(service);display:block;position:absolute;top:25px;right:28px;width:auto;height:auto;background:none;color:var(--gold);font:700 10px var(--body);letter-spacing:.12em;transform:none;transition:none}
+.svc-card::after{content:'';position:absolute;right:-80px;bottom:-90px;z-index:0;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow),transparent 68%);opacity:0;transition:opacity .35s;pointer-events:none}
+.svc-card>*{position:relative;z-index:1}
+.svc-card:hover{background:#fffdf7;box-shadow:inset 0 0 0 1px var(--gold),0 12px 32px var(--gold-glow)}
+.svc-card:hover::before{transform:none}
+.svc-card:hover::after{opacity:1}
+.svc-ic{border-radius:50%;background:var(--dark-2);border:1px solid var(--gold-pale);font-family:var(--heading);font-size:24px;transition:transform .25s,background .25s,box-shadow .25s}
+.svc-card:hover .svc-ic{background:var(--gold-pale);box-shadow:0 0 24px var(--gold-glow);transform:rotate(-6deg)}
+.svc-card h3{font-family:var(--heading);font-size:1.45rem}
+
+.tech-cat,.pr-card,.cmp-table,.cc,.tc,.secc,.t-card,.bc,.con-form,.ab-vis,.wc-main{background:var(--dark-3)!important;border-radius:0!important;box-shadow:none!important}
+.tech-cat:nth-child(even),.pr-card:nth-child(odd),.secc:nth-child(even),.t-card:nth-child(odd){background:#f5efe2!important}
+.tech-cat,.pr-card,.pc,.cc,.tc,.secc,.t-card,.bc,.con-form{border-color:var(--border)}
+.tech-cat,.pr-card,.pc,.cc,.tc,.secc,.t-card,.bc{transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.pc:hover,.cc:hover,.tc:hover,.secc:hover,.t-card:hover,.bc:hover,.pr-card:hover,.tech-cat:hover{border-color:rgba(155,116,62,.48);box-shadow:0 12px 34px rgba(157,120,63,.16)!important}
+.pr-card.feat{border-top:1px solid var(--border);border-left:3px solid var(--gold);background:#f7f1e3!important;box-shadow:0 10px 34px var(--gold-glow)!important}
+.pr-badge{background:var(--text);border-radius:0}
+.pr-amt,.pr-name,.tn,.tname,.cc-v{color:var(--text)}
+.tb-fill{background:linear-gradient(90deg,var(--blue),var(--gold))}
+.tb-bg{background:var(--dark-2)}
+.cmp-table thead th{background:var(--dark-2)}
+.cmp-table thead th.hi{background:var(--dark-4);color:var(--blue)}
+.cmp-table tbody tr:hover td{background:var(--dark)}
+
+.why-vis{height:420px}
+.wc-main{position:relative;left:auto;top:auto;right:auto;width:100%;height:100%;padding:46px}
+.wc-acc{background:var(--blue);border-radius:0;width:190px}
+.wc-acc .num{font-family:var(--heading)}
+.wpck{border-radius:50%;border:0;background:var(--dark-2)}
+
+.port-grid,.blog-grid,.case-grid,.team-grid,.t-grid{gap:16px}
+.pc,.tc,.cc,.bc,.t-card{box-shadow:none!important}
+.pt,.bt{border-radius:0}
+.pt{background:linear-gradient(145deg,var(--dark-2),#f7efd9)!important}
+.pe{font-family:var(--heading);color:var(--text)}
+.gl{display:none}
+.chip,.tsk,.bcat{border-radius:0}
+.bb1,.bb2,.bb3,.bg1,.bg2,.bg3,.bg4,.bg5{background:var(--dark-2)!important}
+
+.pc{background:#fbf8f0}
+.pc.feat{background:#f5efe2}
+.pc.feat .pt{background:linear-gradient(135deg,#e8ddc5,#f7f2e7)!important}
+.pt.bg2{background:linear-gradient(145deg,#e7eee4,#f5f3e8)!important}
+.pt.bg3{background:linear-gradient(145deg,#eee3d9,#f8f2e9)!important}
+.pt.bg4{background:linear-gradient(145deg,#e6e3dc,#f6f0e4)!important}
+.pt.bg5{background:linear-gradient(145deg,#eadfca,#f7f1e5)!important}
+.school-preview{
+  width:min(84%,560px);
+  height:178px;
+  overflow:hidden;
+  background:#fffdf8;
+  border:1px solid rgba(69,49,32,.16);
+  box-shadow:0 14px 34px rgba(69,49,32,.14);
+  text-align:left;
+}
+.school-preview-bar{height:31px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--border)}
+.school-wordmark{font:700 12px var(--heading);color:var(--text)}
+.school-wordmark span{color:var(--blue)}
+.school-preview-pill{font:700 7px var(--body);letter-spacing:.12em;color:var(--text-muted)}
+.school-preview-content{display:flex;height:calc(100% - 31px)}
+.school-preview-sidebar{width:23%;padding:13px 10px;background:#f5f0e5;border-right:1px solid var(--border)}
+.school-preview-sidebar span{display:block;width:76%;height:4px;margin-bottom:12px;background:#d9ceba}
+.school-preview-sidebar span:first-child{width:88%;background:var(--gold)}
+.school-preview-main{flex:1;min-width:0;padding:13px 16px}
+.school-preview-main>span{display:block;margin-bottom:4px;font:700 7px var(--body);letter-spacing:.1em;color:var(--text-muted)}
+.school-preview-main>strong{font:600 14px var(--heading);color:var(--text)}
+.school-preview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.school-preview-stats span{display:grid;gap:4px;padding:7px;background:#f7f3e9;border:1px solid rgba(69,49,32,.09)}
+.school-preview-stats small{font:700 6px var(--body);letter-spacing:.07em;color:var(--text-muted)}
+.school-preview-stats b{font:600 12px var(--heading);color:var(--text)}
+.ptag{color:var(--blue)}
+.chip{background:#f4ecdc;border-color:var(--gold-pale);color:var(--text-muted)}
+
+.t-card{position:relative;display:flex;flex-direction:column;min-height:280px;padding:26px 28px;background:#fbf8f0}
+.t-card:nth-child(odd){background:#f5efe2!important}
+.t-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.t-label,.t-index{font:700 9px var(--body);letter-spacing:.13em;color:var(--text-muted)}
+.t-index{color:var(--gold)}
+.tstars{margin-bottom:12px}
+.tquote{padding-left:17px;border-left:2px solid var(--gold);font:400 18px/1.55 var(--heading);font-style:normal;color:var(--text)}
+.tauth{margin-top:auto;padding-top:20px;border-top:1px solid var(--border)}
+.tav2{background:var(--text);color:#fff}
+
+.bc{background:#fbf8f0!important}
+.bc.feat{background:#f5efe2!important}
+.bc:hover{transform:translateY(-4px)}
+.bt{height:180px;background:var(--dark-2)!important}
+.bc.feat .bt{height:220px}
+.cover-art{position:relative;isolation:isolate;display:flex;width:100%;height:100%;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px 24px;text-align:left}
+.cover-startup{background:linear-gradient(120deg,#e5d9bd,#f3ecdc)}
+.cover-civic{background:linear-gradient(120deg,#e9e4d7,#f5f0e5)}
+.cover-security{background:linear-gradient(120deg,#eadfc9,#f5eee0)}
+.cover-kicker,.cover-footer{position:relative;z-index:1;font:700 8px var(--body);letter-spacing:.14em;color:var(--text-muted)}
+.cover-statement{position:relative;z-index:1;font:500 30px/.92 var(--heading);letter-spacing:-.04em;color:var(--text)}
+.bc.feat .cover-statement{font-size:clamp(34px,4vw,54px)}
+.cover-statement i{font-size:.48em;font-style:italic;color:var(--blue)}
+.cover-statement>span{color:var(--gold)}
+.cover-orbit{position:absolute;z-index:0;right:9%;top:22%;width:128px;height:128px;border:1px solid rgba(118,81,59,.24);border-radius:50%}
+.cover-orbit::before,.cover-orbit::after{content:"";position:absolute;inset:15px;border:1px solid rgba(118,81,59,.22);border-radius:50%}
+.cover-orbit::after{inset:31px;background:radial-gradient(circle,var(--gold-glow),transparent 72%)}
+.cover-civic .cover-statement{font-size:34px}
+.cover-civic .cover-orbit{right:13%;top:16%;width:104px;height:104px;border-radius:0;transform:rotate(45deg);background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(118,81,59,.1) 15px 16px),repeating-linear-gradient(90deg,transparent 0 14px,rgba(118,81,59,.1) 15px 16px)}
+.cover-civic .cover-orbit::before,.cover-civic .cover-orbit::after{display:none}
+.cover-security .cover-statement{font-size:28px}
+.cover-security .cover-orbit{right:14%;top:17%;width:82px;height:94px;border-radius:44% 44% 50% 50%;transform:rotate(45deg);background:linear-gradient(135deg,rgba(196,161,90,.34),transparent 65%)}
+.cover-security .cover-orbit::after{inset:26px;background:var(--gold)}
+.bc .bi{padding:24px}
+.bcat{background:#f2ead9;border-color:var(--gold-pale);color:var(--blue)}
+.bi h3{font-family:var(--heading);font-size:1.25rem;line-height:1.25}
+.bread{color:var(--blue)}
+.bc{cursor:default}
+.article-open{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:0;border:0;background:transparent;color:var(--blue);font:600 13px var(--body);cursor:pointer;transition:gap .2s,color .2s}
+.article-open:hover{gap:11px;color:var(--text)}
+.article-open:focus-visible,.article-close:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.article-dialog{
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(720px,calc(100vw - 28px));
+  max-height:min(86vh,780px);
+  overflow-y:auto;
+  padding:clamp(24px,5vw,52px);
+  border:1px solid var(--gold-pale);
+  background:#fbf8f0;
+  color:var(--text);
+  box-shadow:0 24px 80px rgba(35,28,20,.25);
+}
+.article-dialog[open]{animation:articleIn .24s ease-out both}
+.article-dialog::backdrop{background:rgba(35,28,20,.56);backdrop-filter:blur(4px)}
+@keyframes articleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.article-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.article-dialog-brand,.article-meta{font:700 9px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.article-close{display:flex;align-items:center;gap:8px;padding:6px 0;border:0;background:transparent;color:var(--text);font:600 11px var(--body);cursor:pointer}
+.article-close span{font-size:19px;line-height:1}
+.article-meta{margin-bottom:14px;color:var(--blue)}
+.article-dialog h2{max-width:15ch;margin:0 0 16px;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.02}
+.article-lead{max-width:56ch;margin-bottom:30px;font:italic 1.2rem/1.55 var(--heading);color:var(--text-muted)}
+.article-body{max-width:62ch}
+.article-body h3{margin:26px 0 8px;font:600 1.35rem/1.2 var(--heading);color:var(--text)}
+.article-body p{margin:0 0 14px;font-size:14px;line-height:1.8;color:var(--text-muted)}
+.article-cta{margin-top:28px}
+
+.tav.ceo{background:var(--text);border-color:var(--text)}
+.tav.cto{background:var(--blue);border-color:var(--blue)}
+.tav.des{background:#a65538;border-color:#a65538}
+.tav,.tav2{border-radius:2px}
+.tn{position:relative;display:inline-block;padding-bottom:9px;transition:color .3s}
+.tn::before,.tn::after{content:"";position:absolute;left:50%;pointer-events:none}
+.tn::before{top:-12px;width:18px;height:1px;background:var(--gold);box-shadow:0 0 0 transparent;transform:translateX(-50%);transition:width .45s ease,box-shadow .45s ease}
+.tn::after{bottom:1px;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-50%) scaleX(0);transform-origin:center;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.tc.is-visible .tn::before{width:30px}
+.tc.is-visible .tn::after{transform:translateX(-50%) scaleX(.7);transition-delay:.25s}
+.tc:hover .tn,.tc:focus-within .tn{color:var(--blue)}
+.tc:hover .tn::before,.tc:focus-within .tn::before{width:48px;box-shadow:0 0 12px var(--gold-glow)}
+.tc:hover .tn::after,.tc:focus-within .tn::after{transform:translateX(-50%) scaleX(1);transition-delay:0s}
+.tc .tav{box-shadow:0 10px 30px rgba(69,49,32,.1);transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s}
+.tc:hover .tav,.tc:focus-within .tav{transform:translateY(-4px) rotate(-4deg);box-shadow:0 12px 34px var(--gold-glow)}
+.fcrown{border-radius:0}
+
+.cta-orb{display:none}
+#cta{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta-inner h2{max-width:none}
+
+.fg input,.fg select,.fg textarea{background:var(--dark-3);border-radius:2px;color:var(--text)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue)}
+.cit .v,.fp{color:var(--text)}
+.con-form{border:1px solid var(--border)}
+.cit a.v{display:inline-block;color:var(--text);text-decoration:none}
+.cit a.v:hover{color:var(--blue)}
+.wa-quick{margin-top:24px;padding:20px;background:#f5efe2;border:1px solid var(--gold-pale)}
+.wa-quick-head{margin-bottom:8px}
+.wa-quick-kicker{display:block;margin-bottom:5px;font:700 9px var(--body);letter-spacing:.14em;color:var(--blue)}
+.wa-quick h3{font:600 1.35rem/1.15 var(--heading);color:var(--text)}
+.wa-quick-intro,.wa-quick-note{font-size:12px;line-height:1.6;color:var(--text-muted)}
+.wa-quick-intro{margin-bottom:14px}
+.wa-quick textarea{display:block;width:100%;min-height:82px;resize:vertical;padding:11px 12px;border:1px solid var(--border);border-radius:2px;background:#fffdf8;color:var(--text);font:13px/1.55 var(--body)}
+.wa-quick textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.wa-quick textarea::placeholder{color:#908575}
+.wa-quick-send{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:9px;padding:12px 14px;border:0;background:var(--text);color:#fff;font:600 12px var(--body);cursor:pointer;transition:background .2s,box-shadow .2s}
+.wa-quick-send:hover{background:#287a4b;box-shadow:0 0 18px rgba(37,211,102,.18)}
+.wa-quick-note{margin-top:10px;font-size:10px}
+.wa-vara-link{margin-top:14px;padding:0;border:0;background:transparent;color:var(--blue);font:600 11px var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wa-vara-link:hover{color:var(--text)}
+
+footer{background:var(--text);border:0;color:#fff}
+footer .logo,footer h4,footer .fc ul a:hover{color:#fff}
+footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
+.fb2{border-top-color:rgba(255,255,255,.15)}
+
+@media(max-width:960px){
+  h1{font-size:clamp(3.2rem,13vw,5.8rem)}
+  #hero{min-height:auto;padding:130px 0 72px}
+  .hero-layout{grid-template-columns:1fr}
+  .hero-note{max-width:520px;margin:34px 0 0}
+  .hero-note-meta{grid-column:1/-1;display:flex;gap:18px;margin-top:0}
+  .hero-note-meta div{flex:1}
+  .hero-stats{gap:28px}
+}
+@media(max-width:600px){
+  h1{font-size:3.15rem}
+  h2{font-size:2.55rem}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr}
+  .hero-stats>div:last-child{grid-column:span 2}
+  .sn{font-size:2.55rem}
+  .hero-note{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px}
+  .vara-art{min-height:100px}
+  .vara-art svg{width:94px;height:88px}
+  .hero-note-meta{flex-direction:column;gap:10px}
+  .hero-note-meta div{flex:auto}
+  .logos-row{display:grid;grid-template-columns:1fr 1fr}
+  .lp{padding:8px 0}
+  .wc-main{padding:28px}
+}
+
+/* Scroll-driven project roadmap */
+.scroll-map{
+  --journey-progress:0;
+  position:fixed;
+  z-index:150;
+  top:50%;
+  right:18px;
+  width:172px;
+  padding:12px 10px 10px;
+  background:rgba(243,240,232,.96);
+  border:1px solid var(--border);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(calc(-50% + 10px));
+  transition:opacity .25s ease,visibility .25s ease,transform .25s ease;
+}
+.scroll-map.visible{opacity:1;visibility:visible;transform:translateY(-50%)}
+.map-head,.map-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+.map-head{padding:0 2px 8px;border-bottom:1px solid var(--border)}
+.map-head strong{color:var(--blue)}
+.map-steps{position:relative;list-style:none}
+.map-road{position:absolute;z-index:0;top:31px;left:10px;width:68px;height:320px;overflow:visible;pointer-events:none}
+.map-road-base,.map-road-progress{fill:none;stroke:var(--border);stroke-width:2}
+.map-road-progress{stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:calc(1000 * (1 - var(--journey-progress)));transition:stroke-dashoffset .12s linear}
+.map-runner{fill:var(--dark-3);stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 4px var(--gold-glow));transition:cx .12s linear,cy .12s linear}
+.map-stop{fill:var(--dark);stroke:#aeb1a7;stroke-width:2;transition:fill .2s,stroke .2s}
+.map-stop.passed,.map-stop.active{fill:var(--gold);stroke:var(--gold)}
+.map-step{position:relative;display:flex;align-items:center;width:100%;height:64px;padding:0 0 0 62px;border:0;background:transparent;color:var(--text-muted);font:inherit;text-align:left;cursor:pointer}
+.map-step::before{content:none}
+.map-step:hover,.map-step.active{color:var(--text)}
+.map-step:hover::before,.map-step.active::before,.map-step.passed::before{background:var(--gold);border-color:var(--gold);transform:scale(1.12)}
+.map-step.passed::before{background:var(--gold);border-color:var(--gold)}
+.map-step:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.map-step-copy{display:grid;gap:2px}
+.map-step-num{font-size:8px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+.map-step-name{font-family:var(--heading);font-size:15px;line-height:1.1;color:inherit}
+.map-foot{border-top:1px solid var(--border);padding:8px 2px 0}
+.map-foot span:last-child{color:var(--blue)}
+@media(max-width:1279px){
+  .scroll-map{display:none}
+}
+@media(max-width:767px){
+  .scroll-map,.scroll-map.visible{
+    display:block;
+    top:auto;
+    right:12px;
+    bottom:10px;
+    left:12px;
+    width:auto;
+    padding:0;
+    background:rgba(243,240,232,.97);
+    transform:translateY(12px);
+  }
+  .scroll-map.visible{transform:translateY(0)}
+  .map-head,.map-foot,.map-road{display:none}
+  .map-steps{display:flex;min-height:54px;padding:5px 4px 0}
+  .map-steps::before,.map-steps::after{
+    content:'';
+    position:absolute;
+    z-index:0;
+    top:12px;
+    left:10%;
+    height:2px;
+  }
+  .map-steps::before{right:10%;background:var(--border)}
+  .map-steps::after{width:calc(80% * var(--journey-progress));background:var(--gold);box-shadow:0 0 6px var(--gold-glow)}
+  .map-steps>li{flex:1;min-width:0}
+  .map-step{
+    z-index:1;
+    flex:1;
+    height:48px;
+    justify-content:center;
+    padding:13px 0 0;
+    text-align:center;
+  }
+  .map-step::before{
+    left:50%;
+    top:3px;
+    width:8px;
+    height:8px;
+    transform:translateX(-50%);
+    border-width:2px;
+    background:var(--dark);
+  }
+  .map-step:hover::before,.map-step.active::before,.map-step.passed::before{transform:translateX(-50%) scale(1.12)}
+  .map-step-copy{gap:0}
+  .map-step-num{display:none}
+  .map-step-name{font-family:var(--body);font-size:9px;font-weight:700}
+  #btt{bottom:78px}
+}
+
+.vara-assets{position:absolute;width:0;height:0;overflow:hidden}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vara-launcher{
+  position:fixed;
+  z-index:180;
+  right:22px;
+  bottom:84px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:5px 16px 5px 5px;
+  background:var(--dark-3);
+  border:1px solid var(--border);
+  color:var(--text);
+  box-shadow:0 8px 28px rgba(25,29,24,.12);
+  cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.vara-launcher:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 12px 34px rgba(25,29,24,.18)}
+.vara-launcher:focus-visible,.vara-close:focus-visible,.vara-suggestion:focus-visible,.vara-send:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.vara-launcher-art{display:grid;place-items:center;width:52px;height:52px;background:var(--dark-2);border:1px solid var(--gold-pale);border-radius:50%;overflow:hidden}
+.vara-launcher-art svg{width:58px;height:54px}
+.vara-launcher-copy{display:grid;gap:2px;text-align:left}
+.vara-launcher-copy strong{font-family:var(--heading);font-size:16px}
+.vara-launcher-copy span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.vara-panel{
+  position:fixed;
+  z-index:181;
+  right:22px;
+  bottom:154px;
+  width:min(350px,calc(100vw - 24px));
+  padding:20px;
+  background:var(--dark-3);
+  border:1px solid var(--border);
+  box-shadow:0 18px 56px rgba(25,29,24,.18);
+  animation:varaAppear .22s ease-out both;
+}
+.vara-panel[hidden]{display:none}
+@keyframes varaAppear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.vara-panel-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.vara-mini-art{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;background:var(--dark-2);border:1px solid var(--gold-pale);border-radius:50%;overflow:hidden}
+.vara-mini-art svg{width:54px;height:50px}
+.vara-panel-heading{min-width:0;flex:1}
+.vara-eyebrow{font-size:8px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.vara-panel-heading h2{margin-top:2px;font-size:1.6rem}
+.vara-close{align-self:flex-start;padding:2px 7px;border:0;background:transparent;color:var(--text-muted);font-size:22px;line-height:1;cursor:pointer}
+.vara-close:hover{color:var(--text)}
+.vara-conversation{display:flex;flex-direction:column;gap:10px;max-height:230px;min-height:112px;overflow-y:auto;padding:14px 3px 14px 0;scrollbar-color:var(--gold-pale) transparent;scrollbar-width:thin}
+.vara-bubble{max-width:92%;padding:10px 12px;font-size:12px;line-height:1.6}
+.vara-bubble-assistant{align-self:flex-start;border-left:2px solid var(--gold);background:#f5efe2;color:var(--text)}
+.vara-bubble-user{align-self:flex-end;background:#eee3cc;color:var(--text)}
+.vara-bubble-error{align-self:flex-start;border-left:2px solid #a24f38;background:#f5e9df;color:#713d2c}
+.vara-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.vara-suggestion{padding:6px 9px;border:1px solid var(--gold-pale);background:transparent;color:var(--blue);font:600 10px var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+.vara-suggestion:hover{border-color:var(--gold);background:#f5efe2}
+.vara-form{display:flex;gap:6px;padding:5px;border:1px solid var(--border);background:#fffdf8}
+.vara-form input{min-width:0;flex:1;padding:9px 8px;border:0;background:transparent;color:var(--text);font:13px var(--body);outline:none}
+.vara-form input::placeholder{color:#908575}
+.vara-send{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:0;background:var(--blue);color:#fff;font-size:18px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.vara-send:hover{background:#a17c43;box-shadow:0 0 16px var(--gold-glow)}
+.vara-send:disabled{opacity:.55;cursor:wait}
+.vara-privacy{margin:9px 2px 0;font-size:9px;line-height:1.5;color:var(--text-muted)}
+@media(max-width:767px){
+  .vara-launcher{right:auto;left:12px;bottom:74px;width:56px;height:56px;justify-content:center;padding:2px;border-radius:50%}
+  .vara-launcher-art{width:48px;height:48px}
+  .vara-launcher-art svg{width:54px;height:50px}
+  .vara-launcher-copy{display:none}
+  .vara-panel{right:12px;bottom:140px;left:12px;width:auto;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vara-launcher,.vara-panel,.vara-send,.vara-suggestion{animation:none;transition:none}
+  .tc,.tc .tav,.tn::before,.tn::after,.article-dialog[open]{animation:none!important;transition:none!important}
+  .tc:hover,.tc:hover .tav,.tc:focus-within .tav,.bc:hover{transform:none!important}
+}
 </style>
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div id="preloader">
-  <div class="pre-logo">Soft<span>vara</span></div>
-  <div class="pre-bar"><div class="pre-fill"></div></div>
-</div>
-
-<!-- COOKIE BANNER -->
-<div id="cookieBanner">
-  <p class="ck-text">We use cookies to improve your experience and analyse site traffic. By accepting, you consent to our cookie policy. <a href="#">Privacy Policy</a></p>
-  <div class="ck-btns">
-    <button class="ck-yes" id="ckYes">Accept All</button>
-    <button class="ck-no" id="ckNo">Decline</button>
-  </div>
-</div>
-
-<!-- EXIT POPUP -->
-<div id="exitPopup">
-  <div class="ep-overlay" id="epOverlay"></div>
-  <div class="ep-modal">
-    <button class="ep-close" id="epClose">&#10005;</button>
-    <div class="ep-icon">&#128640;</div>
-    <h3>Wait &#8212; before you go!</h3>
-    <p>Book a free 15-minute discovery call with Frank. No commitment, no pitch &#8212; just honest advice about your project.</p>
-    <div class="ep-actions">
-      <a href="https://wa.me/233545326363?text=Hello%20Softvara%2C%20I%27d%20like%20to%20book%20a%20free%20discovery%20call." target="_blank" class="btn btn-p" style="justify-content:center">Chat on WhatsApp &#8594;</a>
-      <a href="#contact" class="btn btn-o" id="epContact" style="justify-content:center">Fill the Contact Form</a>
-    </div>
-    <button class="ep-skip" id="epSkip">No thanks, I will pass</button>
-  </div>
-</div>
-
-<!-- WHATSAPP -->
-<a class="wa" href="https://wa.me/233545326363?text=Hello%20Softvara%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
-  <div class="wa-pulse"></div>
-  <div class="wa-tip">Chat on WhatsApp</div>
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.824.737 5.469 2.028 7.774L0 32l8.489-2.004A15.935 15.935 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm8.006 22.26c-.334.937-1.95 1.79-2.686 1.902-.69.107-1.557.152-2.51-.158-.579-.189-1.322-.442-2.271-.866-3.994-1.724-6.605-5.76-6.805-6.025-.199-.264-1.627-2.162-1.627-4.123 0-1.96 1.029-2.926 1.394-3.325.365-.398.797-.498 1.063-.498.264 0 .53.003.763.014.244.012.572-.092.896.683.334.795 1.13 2.757 1.23 2.957.1.199.166.432.033.696-.133.264-.2.432-.398.663-.199.232-.418.518-.597.696-.199.199-.406.414-.174.812.232.398 1.032 1.7 2.215 2.754 1.522 1.356 2.805 1.776 3.203 1.975.398.2.63.166.863-.1.232-.264.995-1.163 1.262-1.56.264-.398.53-.332.895-.2.365.133 2.318 1.094 2.716 1.292.398.2.664.3.764.465.1.166.1.963-.234 1.9z"/></svg>
-</a>
+<svg class="vara-assets" aria-hidden="true" focusable="false">
+  <symbol id="vara-elephant" viewBox="0 0 220 180">
+    <ellipse cx="111" cy="162" rx="52" ry="7" fill="#242820" opacity=".12"/>
+    <path d="M78 112c-11 1-17 8-18 18" fill="none" stroke="#242820" stroke-width="4" stroke-linecap="round"/>
+    <path d="M78 112c-11 1-17 8-18 18" fill="none" stroke="#76513b" stroke-width="2" stroke-linecap="round"/>
+    <path d="M76 110c0-21 15-35 37-35h17c21 0 36 15 36 36v22c0 13-10 21-23 21H97c-13 0-21-8-21-21z" fill="#76513b" stroke="#242820" stroke-width="3"/>
+    <path d="M86 145v9M147 145v9" stroke="#242820" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84 154h14M140 154h15" stroke="#d8ddd2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M78 72C50 52 38 71 46 98c5 17 17 24 34 17z" fill="#8b6040" stroke="#242820" stroke-width="3"/>
+    <path d="M78 76C58 64 51 77 56 95c3 10 9 15 20 14z" fill="#d7bb7e"/>
+    <path d="M145 71c28-19 41-1 33 25-5 17-17 24-34 18z" fill="#8b6040" stroke="#242820" stroke-width="3"/>
+    <path d="M145 76c20-12 27 1 22 19-3 10-9 15-20 14z" fill="#d7bb7e"/>
+    <ellipse cx="111" cy="75" rx="45" ry="40" fill="#e1e2d7" stroke="#242820" stroke-width="3"/>
+    <path d="M92 68c3-3 7-3 10 0M121 68c3-3 7-3 10 0" fill="none" stroke="#242820" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="98" cy="76" rx="4" ry="5" fill="#242820"/>
+    <ellipse cx="127" cy="76" rx="4" ry="5" fill="#242820"/>
+    <circle cx="99" cy="74" r="1.2" fill="#fff"/>
+    <circle cx="128" cy="74" r="1.2" fill="#fff"/>
+    <ellipse cx="85" cy="91" rx="7" ry="4" fill="#d89d7b" opacity=".65"/>
+    <ellipse cx="140" cy="91" rx="7" ry="4" fill="#d89d7b" opacity=".65"/>
+    <path d="M105 87c-4 11-13 22-12 31 1 9 9 13 17 11 8-2 12-10 7-15" fill="none" stroke="#242820" stroke-width="18" stroke-linecap="round"/>
+    <path d="M105 87c-4 11-13 22-12 31 1 9 9 13 17 11 8-2 12-10 7-15" fill="none" stroke="#e1e2d7" stroke-width="13" stroke-linecap="round"/>
+    <path d="M91 104c2-5 5-7 8-7M123 101c4-4 8-3 10 2" fill="none" stroke="#fff7e7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M88 111c7 5 15 6 23 5" fill="none" stroke="#242820" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <path d="M90 106c10 5 22 7 35 4l-2 11c-11 4-23 2-31-3z" fill="#c4a15a" stroke="#242820" stroke-width="2"/>
+    <path d="m150 37 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c4a15a" stroke="#242820" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="68" cy="48" r="2" fill="#c4a15a"/>
+  </symbol>
+</svg>
 
 <!-- BACK TO TOP -->
 <a id="btt" href="#hero" title="Back to top">&#8679;</a>
+
+<!-- SCROLL ROADMAP -->
+<aside class="scroll-map" id="scrollMap" aria-label="Page roadmap">
+  <div class="map-head"><span>Scroll map</span><strong id="mapPercent">00%</strong></div>
+  <svg class="map-road" viewBox="0 0 68 320" preserveAspectRatio="none" aria-hidden="true">
+    <path class="map-road-base" d="M33 32 C33 61 13 67 13 96 S53 131 53 160 S13 195 13 224 S33 259 33 288"/>
+    <path class="map-road-progress" id="mapRoadProgress" pathLength="1000" d="M33 32 C33 61 13 67 13 96 S53 131 53 160 S13 195 13 224 S33 259 33 288"/>
+    <circle class="map-stop" data-map-stop="0" cx="33" cy="32" r="5"/>
+    <circle class="map-stop" data-map-stop="1" cx="13" cy="96" r="5"/>
+    <circle class="map-stop" data-map-stop="2" cx="53" cy="160" r="5"/>
+    <circle class="map-stop" data-map-stop="3" cx="13" cy="224" r="5"/>
+    <circle class="map-stop" data-map-stop="4" cx="33" cy="288" r="5"/>
+    <circle class="map-runner" id="mapRunner" cx="33" cy="32" r="5"/>
+  </svg>
+  <ol class="map-steps">
+    <li><button class="map-step" type="button" data-map-step="0" data-target="hero" aria-label="01 Discover: go to the top"><span class="map-step-copy"><span class="map-step-num">01 / START</span><span class="map-step-name">Discover</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="1" data-target="services" aria-label="02 Design: go to services"><span class="map-step-copy"><span class="map-step-num">02 / PLAN</span><span class="map-step-name">Design</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="2" data-target="portfolio" aria-label="03 Build: go to selected work"><span class="map-step-copy"><span class="map-step-num">03 / BUILD</span><span class="map-step-name">Build</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="3" data-target="cases" aria-label="04 Ship: go to case studies"><span class="map-step-copy"><span class="map-step-num">04 / SHIP</span><span class="map-step-name">Ship</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="4" data-target="contact" aria-label="05 Grow: go to contact"><span class="map-step-copy"><span class="map-step-num">05 / GROW</span><span class="map-step-name">Grow</span></span></button></li>
+  </ol>
+  <div class="map-foot"><span id="mapDirection">↕ Scroll to travel</span><span>↕</span></div>
+</aside>
+
+<button class="vara-launcher" id="varaLauncher" type="button" aria-label="Open Vara AI assistant" aria-controls="varaPanel" aria-expanded="false">
+  <span class="vara-launcher-art"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#vara-elephant"></use></svg></span>
+  <span class="vara-launcher-copy"><strong>Ask Vara AI</strong><span>Softvara assistant</span></span>
+</button>
+<section class="vara-panel" id="varaPanel" role="dialog" aria-modal="false" aria-labelledby="varaPanelTitle" hidden>
+  <div class="vara-panel-head">
+    <span class="vara-mini-art"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#vara-elephant"></use></svg></span>
+    <span class="vara-panel-heading"><span class="vara-eyebrow">SOFTVARA AI ASSISTANT</span><h2 id="varaPanelTitle">Hi, I'm Vara.</h2></span>
+    <button class="vara-close" id="varaClose" type="button" aria-label="Close Vara guide">&#215;</button>
+  </div>
+  <div class="vara-conversation" id="varaConversation" role="log" aria-live="polite" aria-relevant="additions">
+    <div class="vara-bubble vara-bubble-assistant">I'm Vara, Softvara's AI assistant. Ask me about what we build or how to get started.</div>
+  </div>
+  <div class="vara-suggestions">
+    <button class="vara-suggestion" type="button" data-prompt="What kinds of software does Softvara build?">What can you build?</button>
+    <button class="vara-suggestion" type="button" data-prompt="I have a software idea. How should I get started?">Help me get started</button>
+  </div>
+  <form class="vara-form" id="varaForm">
+    <label class="visually-hidden" for="varaInput">Message Vara AI</label>
+    <input id="varaInput" name="message" type="text" maxlength="1200" autocomplete="off" placeholder="Ask Vara a question..." required/>
+    <button class="vara-send" id="varaSend" type="submit" aria-label="Send message">&#8593;</button>
+  </form>
+  <p class="vara-privacy">AI answers may be inaccurate. Don’t share sensitive information. Messages are sent to OpenAI.</p>
+</section>
 
 <!-- NAV -->
 <nav>
@@ -484,7 +982,6 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <div class="tt" id="themeToggle">&#127769;</div>
       <a href="#contact" class="btn btn-p">Start a Project</a>
     </div>
     <button class="hamburger" id="ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
@@ -509,21 +1006,34 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
   <div class="orb orb1"></div>
   <div class="orb orb2"></div>
   <div class="container">
-    <div class="hero-content">
-      <div class="live-badge"><div class="live-dot"></div>Currently building <strong id="pcnt">3</strong>&nbsp;active projects</div>
-      <div class="hero-badge">Based in Accra, Ghana &middot; Delivering globally</div>
-      <h1>From <span class="accent">idea</span> to launch &#8212;<br>we <span class="ulw">engineer</span> your<br>vision into reality.</h1>
-      <p class="hero-sub">Softvara Technologies is a full-service software company building world-class web apps, mobile platforms, enterprise systems, and cloud solutions &#8212; with the speed and precision your business demands.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-p">Start Your Project &#8594;</a>
-        <a href="#portfolio" class="btn btn-o">View Our Work</a>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <div class="live-badge"><div class="live-dot"></div>Software studio in <strong>Accra</strong></div>
+        <h1>Useful software, <span class="accent">built properly.</span></h1>
+        <p class="hero-sub">We design and develop dependable web, mobile, and enterprise products for ambitious businesses across Ghana and beyond.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-p">Tell us about your project &#8594;</a>
+          <a href="#portfolio" class="btn btn-o">View selected work</a>
+        </div>
       </div>
+      <aside class="hero-note" aria-label="How we work">
+        <div class="hero-note-top"><span>SOFTVARA AI ASSISTANT</span><span>MEET VARA</span></div>
+        <div class="vara-art"><svg viewBox="0 0 220 180" role="img" aria-label="Vara, Softvara's baby elephant mascot"><use href="#vara-elephant"></use></svg></div>
+        <div class="hero-note-content">
+          <h2 class="vara-name">Vara<span>Little elephant. Big ideas.</span></h2>
+          <p class="hero-note-copy">A friendly AI guide for your first steps with Softvara.</p>
+        </div>
+        <div class="hero-note-meta">
+          <div><span>Here to help</span><strong>Find your next step</strong></div>
+          <div><span>Our promise</span><strong>Real people, thoughtful software</strong></div>
+        </div>
+      </aside>
+    </div>
       <div class="hero-stats">
-        <div><div class="sn" data-target="48">0<span>h</span></div><div class="sl2">Average project kickoff</div></div>
-        <div><div class="sn" data-target="100">0<span>%</span></div><div class="sl2">Agile delivery model</div></div>
+        <div><div class="sn" data-target="48">0<span>h</span></div><div class="sl2">Brief-to-kickoff target</div></div>
+        <div><div class="sn" data-target="100">0<span>%</span></div><div class="sl2">Client-owned source code</div></div>
         <div><div class="sn" data-target="5">0<span>+</span></div><div class="sl2">Industries served</div></div>
       </div>
-    </div>
   </div>
   <div class="hero-scroll">Scroll</div>
 </section>
@@ -672,7 +1182,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
   <div class="container">
     <div class="port-hdr"><div><div class="sl">Our Work</div><h2>Projects that perform.</h2></div><a href="#contact" class="btn btn-o">Discuss Your Project &#8594;</a></div>
     <div class="port-grid">
-      <div class="pc feat"><div class="pt bg1"><div class="gl"></div><div class="pe">&#127979;</div></div><div class="pi"><div class="ptag">Education &middot; Web Platform</div><h3>SchoolLink &#8212; School Management System</h3><p>Full portal covering enrollment, attendance, results, and fee payments for a private institution in Accra.</p><div class="ptch"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></div></div>
+      <div class="pc feat"><div class="pt bg1"><div class="school-preview" aria-hidden="true"><div class="school-preview-bar"><span class="school-wordmark">school<span>link</span></span><span class="school-preview-pill">ACADEMIC PORTAL</span></div><div class="school-preview-content"><div class="school-preview-sidebar"><span></span><span></span><span></span><span></span><span></span></div><div class="school-preview-main"><span>MONDAY &middot; OVERVIEW</span><strong>Good morning, Admin</strong><div class="school-preview-stats"><span><small>STUDENTS</small><b>Records</b></span><span><small>ATTENDANCE</small><b>Daily view</b></span><span><small>FEES</small><b>Track status</b></span></div></div></div></div></div><div class="pi"><div class="ptag">Education &middot; Web Platform</div><h3>SchoolLink &#8212; School Management System</h3><p>Full portal covering enrollment, attendance, results, and fee payments for a private institution in Accra.</p><div class="ptch"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></div></div>
       <div class="pc"><div class="pt bg2"><div class="gl"></div><div class="pe">&#128722;</div></div><div class="pi"><div class="ptag">E-Commerce &middot; Mobile App</div><h3>MarketGo &#8212; Vendor Marketplace App</h3><p>Android &amp; iOS marketplace connecting local SME vendors with buyers nationwide.</p><div class="ptch"><span class="chip">Flutter</span><span class="chip">Firebase</span></div></div></div>
       <div class="pc"><div class="pt bg3"><div class="gl"></div><div class="pe">&#128202;</div></div><div class="pi"><div class="ptag">Government &middot; Data System</div><h3>CivicTrack &#8212; Public Project Dashboard</h3><p>Real-time dashboard for government infrastructure projects and procurement.</p><div class="ptch"><span class="chip">Vue.js</span><span class="chip">Django</span></div></div></div>
       <div class="pc"><div class="pt bg4"><div class="gl"></div><div class="pe">&#128188;</div></div><div class="pi"><div class="ptag">Startup &middot; SaaS</div><h3>HRFlow &#8212; HR &amp; Payroll SaaS</h3><p>Cloud HR platform for Ghanaian SMEs &#8212; payroll, leave, contracts in one place.</p><div class="ptch"><span class="chip">Next.js</span><span class="chip">Laravel</span></div></div></div>
@@ -726,9 +1236,9 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
   <div class="container">
     <div class="sl">Client Voices</div><h2>What our clients say.</h2>
     <div class="t-grid">
-      <div class="t-card"><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"Softvara delivered our school management system in record time. Professional, communicative, and the final product exceeded our expectations."</p><div class="tauth"><div class="tav2">AK</div><div><div class="tname">Ama Kyei</div><div class="trole">Head of Operations, Bright Future Academy</div></div></div></div>
-      <div class="t-card"><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"Working with Softvara felt like having a Silicon Valley team in Accra. They understood our startup vision and built exactly what we needed &#8212; fast."</p><div class="tauth"><div class="tav2">KO</div><div><div class="tname">Kwame Ofori</div><div class="trole">CEO, MarketGo Technologies</div></div></div></div>
-      <div class="t-card"><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"The government dashboard Softvara built brought real transparency to our operations. Responsive team, clean code, solid documentation."</p><div class="tauth"><div class="tav2">EA</div><div><div class="tname">Emmanuel Asante</div><div class="trole">Director, Municipal Planning Authority</div></div></div></div>
+      <div class="t-card"><div class="t-card-head"><span class="t-label">CLIENT NOTE</span><span class="t-index">01 / 03</span></div><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"Softvara delivered our school management system in record time. Professional, communicative, and the final product exceeded our expectations."</p><div class="tauth"><div class="tav2">AK</div><div><div class="tname">Ama Kyei</div><div class="trole">Head of Operations, Bright Future Academy</div></div></div></div>
+      <div class="t-card"><div class="t-card-head"><span class="t-label">CLIENT NOTE</span><span class="t-index">02 / 03</span></div><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"Working with Softvara felt like having a Silicon Valley team in Accra. They understood our startup vision and built exactly what we needed &#8212; fast."</p><div class="tauth"><div class="tav2">KO</div><div><div class="tname">Kwame Ofori</div><div class="trole">CEO, MarketGo Technologies</div></div></div></div>
+      <div class="t-card"><div class="t-card-head"><span class="t-label">CLIENT NOTE</span><span class="t-index">03 / 03</span></div><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"The government dashboard Softvara built brought real transparency to our operations. Responsive team, clean code, solid documentation."</p><div class="tauth"><div class="tav2">EA</div><div><div class="tname">Emmanuel Asante</div><div class="trole">Director, Municipal Planning Authority</div></div></div></div>
     </div>
   </div>
 </section>
@@ -753,14 +1263,23 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
 <!-- BLOG -->
 <section class="section" id="blog">
   <div class="container">
-    <div class="blog-hdr"><div><div class="sl">Insights &amp; Resources</div><h2>Knowledge worth sharing.</h2></div><a href="#" class="btn btn-o">View All &#8594;</a></div>
-    <div class="blog-grid">
-      <div class="bc feat"><div class="bt bb1"><div class="gl"></div><span style="position:relative;z-index:1;font-size:52px">&#128640;</span></div><div class="bi"><div class="bm"><span class="bcat">Startups</span><span class="bdate">Jan 2025</span></div><h3>Web App vs Mobile App: Which Does Your Ghanaian Startup Actually Need?</h3><p>The answer depends on your users, your budget, and your growth timeline. Here is how to decide.</p><div class="bread">Read Article &#8594;</div></div></div>
-      <div class="bc"><div class="bt bb2"><div class="gl"></div><span style="position:relative;z-index:1;font-size:40px">&#127963;</span></div><div class="bi"><div class="bm"><span class="bcat">Government Tech</span><span class="bdate">Dec 2024</span></div><h3>Why Ghana's Public Sector Needs Custom Software</h3><p>Generic software fails institutions. The case for purpose-built systems.</p><div class="bread">Read &#8594;</div></div></div>
-      <div class="bc"><div class="bt bb3"><div class="gl"></div><span style="position:relative;z-index:1;font-size:40px">&#128274;</span></div><div class="bi"><div class="bm"><span class="bcat">Security</span><span class="bdate">Nov 2024</span></div><h3>5 Security Mistakes Businesses Make When Building Their First App</h3><p>Security is a foundation, not an afterthought. Avoid these costly mistakes.</p><div class="bread">Read &#8594;</div></div></div>
+    <div class="blog-hdr"><div><div class="sl">Insights &amp; Resources</div><h2>Knowledge worth sharing.</h2></div><a href="#blog-list" class="btn btn-o">Browse Field Notes &#8594;</a></div>
+    <div class="blog-grid" id="blog-list">
+      <div class="bc feat"><div class="bt bb1"><div class="cover-art cover-startup" aria-hidden="true"><span class="cover-kicker">SOFTVARA FIELD NOTES &middot; 01</span><div class="cover-statement">Web <i>or</i><br>mobile<span>?</span></div><span class="cover-footer">MAKE THE FIRST MOVE COUNT</span><span class="cover-orbit"></span></div></div><div class="bi"><div class="bm"><span class="bcat">Startups</span><span class="bdate">Jan 2025</span></div><h3>Web App vs Mobile App: Which Does Your Ghanaian Startup Actually Need?</h3><p>The answer depends on your users, your budget, and your growth timeline. Here is how to decide.</p><button class="bread article-open" type="button" data-article-index="0" aria-haspopup="dialog" aria-label="Read full article: Web App vs Mobile App">Read Article <span aria-hidden="true">&#8594;</span></button></div></div>
+      <div class="bc"><div class="bt bb2"><div class="cover-art cover-civic" aria-hidden="true"><span class="cover-kicker">PUBLIC TECH &middot; 02</span><div class="cover-statement">Build<br>with <i>trust</i></div><span class="cover-footer">SOFTWARE THAT SERVES</span><span class="cover-orbit"></span></div></div><div class="bi"><div class="bm"><span class="bcat">Government Tech</span><span class="bdate">Dec 2024</span></div><h3>Why Ghana's Public Sector Needs Custom Software</h3><p>Generic software fails institutions. The case for purpose-built systems.</p><button class="bread article-open" type="button" data-article-index="1" aria-haspopup="dialog" aria-label="Read full article: Why Ghana's Public Sector Needs Custom Software">Read Article <span aria-hidden="true">&#8594;</span></button></div></div>
+      <div class="bc"><div class="bt bb3"><div class="cover-art cover-security" aria-hidden="true"><span class="cover-kicker">ENGINEERING &middot; 03</span><div class="cover-statement">Safe<br>by <i>design</i></div><span class="cover-footer">SECURITY STARTS AT THE FOUNDATION</span><span class="cover-orbit"></span></div></div><div class="bi"><div class="bm"><span class="bcat">Security</span><span class="bdate">Nov 2024</span></div><h3>5 Security Mistakes Businesses Make When Building Their First App</h3><p>Security is a foundation, not an afterthought. Avoid these costly mistakes.</p><button class="bread article-open" type="button" data-article-index="2" aria-haspopup="dialog" aria-label="Read full article: 5 Security Mistakes Businesses Make When Building Their First App">Read Article <span aria-hidden="true">&#8594;</span></button></div></div>
     </div>
   </div>
 </section>
+
+<dialog class="article-dialog" id="articleDialog" aria-labelledby="articleTitle" aria-describedby="articleLead">
+  <div class="article-dialog-top"><span class="article-dialog-brand">SOFTVARA &middot; FIELD NOTES</span><button class="article-close" type="button" aria-label="Close article"><span aria-hidden="true">&#215;</span> Close</button></div>
+  <div class="article-meta" id="articleMeta"></div>
+  <h2 id="articleTitle"></h2>
+  <p class="article-lead" id="articleLead"></p>
+  <div class="article-body" id="articleBody"></div>
+  <a class="btn btn-p article-cta" id="articleCta" href="#contact">Talk through your idea &#8594;</a>
+</dialog>
 
 <!-- CTA -->
 <section id="cta">
@@ -807,10 +1326,20 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
         <h2>Let's build something great together.</h2>
         <p>Tell us about your project. We respond within 4 business hours with honest feedback and a clear path forward.</p>
         <div class="con-item"><div class="cic">&#128205;</div><div class="cit"><div class="l">Office</div><div class="v">Accra, Ghana</div></div></div>
-        <div class="con-item"><div class="cic">&#9993;</div><div class="cit"><div class="l">Email</div><div class="v">hello@Softvaratech.com</div></div></div>
+        <div class="con-item"><div class="cic">&#9993;</div><div class="cit"><div class="l">Email</div><a class="v" href="mailto:softvara328@gmail.com">softvara328@gmail.com</a></div></div>
         <div class="con-item"><div class="cic">&#128241;</div><div class="cit"><div class="l">WhatsApp</div><div class="v">+233 54 532 6363</div></div></div>
         <div class="con-item"><div class="cic">&#128336;</div><div class="cit"><div class="l">Response Time</div><div class="v">Within 4 business hours</div></div></div>
-        <a href="https://wa.me/233545326363?text=Hello%20Softvara%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" class="btn btn-p" style="margin-top:8px">Chat on WhatsApp</a>
+        <div class="wa-quick">
+          <div class="wa-quick-head"><span class="wa-quick-kicker">QUICK WHATSAPP</span><h3>Want a fast human reply?</h3></div>
+          <p class="wa-quick-intro">Type a message and continue the conversation in WhatsApp.</p>
+          <form id="waQuickForm" action="https://wa.me/233545326363" method="get" target="_blank" rel="noopener noreferrer">
+            <label class="visually-hidden" for="waQuickMessage">Your WhatsApp message to Softvara</label>
+            <textarea id="waQuickMessage" name="text" maxlength="1000" placeholder="Hi Softvara, I’d like to ask about..." required></textarea>
+            <button class="wa-quick-send" type="submit"><span>Continue in WhatsApp</span><span aria-hidden="true">&#8594;</span></button>
+          </form>
+          <p class="wa-quick-note">Your message opens ready to send; the Softvara team replies there.</p>
+          <button class="wa-vara-link" id="waAskVara" type="button">Need an instant AI answer? Ask Vara &#8594;</button>
+        </div>
       </div>
       <div class="con-form">
         <form action="/api/contact" method="POST">
@@ -838,30 +1367,16 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
       <div class="fb"><div class="logo">Soft<span>vara</span></div><p>Full-service software development. Accra, Ghana &#8212; building world-class digital products for businesses and institutions globally.</p></div>
       <div class="fc"><h4>Services</h4><ul><li><a href="#services">Web Applications</a></li><li><a href="#services">Mobile Apps</a></li><li><a href="#services">Enterprise Systems</a></li><li><a href="#services">Cloud &amp; DevOps</a></li><li><a href="#services">Desktop Software</a></li><li><a href="#services">Maintenance &amp; Support</a></li></ul></div>
       <div class="fc"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#team">Our Team</a></li><li><a href="#cases">Case Studies</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#compare">Why Softvara</a></li><li><a href="#blog">Insights</a></li></ul></div>
-      <div class="fc"><h4>Connect</h4><ul><li><a href="#contact">Start a Project</a></li><li><a href="mailto:hello@Softvaratech.com">hello@Softvaratech.com</a></li><li><a href="https://wa.me/233545326363" target="_blank">+233 54 532 6363</a></li><li><a href="https://linkedin.com/company/Softvaratech" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Softvaratech" target="_blank">GitHub</a></li></ul></div>
+      <div class="fc"><h4>Connect</h4><ul><li><a href="#contact">Start a Project</a></li><li><a href="mailto:softvara328@gmail.com">softvara328@gmail.com</a></li><li><a href="https://wa.me/233545326363" target="_blank">+233 54 532 6363</a></li></ul></div>
     </div>
     <div class="fb2">
       <p style="color:var(--text-muted);font-size:13px">&#169; 2025 Softvara Technologies &middot; Accra, Ghana &middot; Source code client-owned upon delivery &#128274;</p>
-      <div class="fsoc">
-        <a class="sb" href="https://linkedin.com/company/Softvaratech" target="_blank">in</a>
-        <a class="sb" href="https://twitter.com/Softvaratech" target="_blank">X</a>
-        <a class="sb" href="https://github.com/Softvaratech" target="_blank">&#9729;</a>
-        <a class="sb" href="https://wa.me/233545326363" target="_blank">W</a>
-      </div>
     </div>
   </div>
 </footer>
 
 <script>
 (function() {
-
-  /* PRELOADER */
-  window.addEventListener("load", function() {
-    setTimeout(function() {
-      var p = document.getElementById("preloader");
-      if (p) p.classList.add("done");
-    }, 1900);
-  });
 
   /* HAMBURGER */
   var ham = document.getElementById("ham");
@@ -877,53 +1392,229 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
     });
   });
 
-  /* THEME TOGGLE */
-  var tt = document.getElementById("themeToggle");
-  var dark = true;
-  tt.addEventListener("click", function() {
-    dark = !dark;
-    document.body.classList.toggle("light", !dark);
-    tt.textContent = dark ? "\uD83C\uDF19" : "\u2600\uFE0F";
-  });
-
   /* BACK TO TOP */
   var btt = document.getElementById("btt");
   window.addEventListener("scroll", function() {
     btt.classList.toggle("show", window.scrollY > 400);
   });
 
-  /* COOKIE */
-  if (!localStorage.getItem("cn_ck")) {
-    setTimeout(function() {
-      var b = document.getElementById("cookieBanner");
-      if (b) b.classList.add("show");
-    }, 2200);
-  }
-  document.getElementById("ckYes").addEventListener("click", function() {
-    localStorage.setItem("cn_ck", "1");
-    document.getElementById("cookieBanner").classList.remove("show");
+  /* SCROLL ROADMAP */
+  var map = document.getElementById("scrollMap");
+  var mapPath = document.getElementById("mapRoadProgress");
+  var mapRunner = document.getElementById("mapRunner");
+  var mapPercent = document.getElementById("mapPercent");
+  var mapDirection = document.getElementById("mapDirection");
+  var mapSteps = Array.prototype.slice.call(document.querySelectorAll(".map-step"));
+  var mapStops = Array.prototype.slice.call(document.querySelectorAll(".map-stop"));
+  var mapTargets = mapSteps.map(function(step) {
+    return document.getElementById(step.getAttribute("data-target"));
   });
-  document.getElementById("ckNo").addEventListener("click", function() {
-    localStorage.setItem("cn_ck", "0");
-    document.getElementById("cookieBanner").classList.remove("show");
+  var mapLength = mapPath.getTotalLength();
+  var mapNodeLengths = mapStops.map(function(stop) {
+    var x = Number(stop.getAttribute("cx"));
+    var y = Number(stop.getAttribute("cy"));
+    var closestLength = 0;
+    var closestDistance = Infinity;
+    for (var i = 0; i <= 1000; i++) {
+      var length = mapLength * i / 1000;
+      var point = mapPath.getPointAtLength(length);
+      var distance = Math.pow(point.x - x, 2) + Math.pow(point.y - y, 2);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestLength = length;
+      }
+    }
+    return closestLength;
   });
+  var mapStagePositions = [];
+  var mapLastScrollY = window.scrollY;
+  var mapDirectionText = "↕ Scroll to travel";
+  var mapFramePending = false;
 
-  /* EXIT POPUP */
-  var epShown = false;
-  function closeEP() {
-    document.getElementById("exitPopup").classList.remove("show");
-    sessionStorage.setItem("cn_ep", "1");
+  function measureMapStages() {
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var previousPosition = 0;
+    mapStagePositions = mapTargets.map(function(target, index) {
+      if (index === 0 || !target) return previousPosition;
+      var position = target.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.36;
+      previousPosition = Math.max(previousPosition, Math.min(maxScroll, position));
+      return previousPosition;
+    });
+    return maxScroll;
   }
-  document.addEventListener("mouseleave", function(e) {
-    if (e.clientY < 10 && !epShown && !sessionStorage.getItem("cn_ep")) {
-      epShown = true;
-      document.getElementById("exitPopup").classList.add("show");
+
+  function mapDistanceAt(scrollY, maxScroll) {
+    for (var i = 0; i < mapStagePositions.length; i++) {
+      var start = mapStagePositions[i];
+      var end = i + 1 < mapStagePositions.length ? mapStagePositions[i + 1] : maxScroll;
+      var startDistance = mapNodeLengths[i];
+      var endDistance = i + 1 < mapNodeLengths.length ? mapNodeLengths[i + 1] : mapLength;
+      if (end <= start) {
+        if (scrollY >= end) continue;
+        return startDistance;
+      }
+      if (scrollY < end || i === mapStagePositions.length - 1) {
+        var fraction = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
+        return startDistance + (endDistance - startDistance) * fraction;
+      }
+    }
+    return mapLength;
+  }
+
+  function updateMap() {
+    mapFramePending = false;
+    var scrollY = window.scrollY;
+    var maxScroll = measureMapStages();
+    var pathDistance = mapDistanceAt(scrollY, maxScroll);
+    var progress = mapLength ? pathDistance / mapLength : 0;
+    var point = mapPath.getPointAtLength(pathDistance);
+    var activeStep = 0;
+
+    map.style.setProperty("--journey-progress", progress);
+    mapRunner.setAttribute("cx", point.x);
+    mapRunner.setAttribute("cy", point.y);
+    mapPercent.textContent = String(Math.round(progress * 100)).padStart(2, "0") + "%";
+    mapStagePositions.forEach(function(position, index) {
+      if (scrollY >= position) activeStep = index;
+    });
+    mapSteps.forEach(function(step, index) {
+      step.classList.toggle("active", index === activeStep);
+      step.classList.toggle("passed", index < activeStep);
+      if (index === activeStep) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    });
+    mapStops.forEach(function(stop, index) {
+      stop.classList.toggle("active", index === activeStep);
+      stop.classList.toggle("passed", index < activeStep);
+    });
+    map.classList.toggle("visible", scrollY > 240);
+    mapDirection.textContent = mapDirectionText;
+  }
+
+  window.addEventListener("scroll", function() {
+    if (window.scrollY !== mapLastScrollY) {
+      mapDirectionText = window.scrollY > mapLastScrollY ? "↓ Building" : "↑ Rewinding";
+      mapLastScrollY = window.scrollY;
+    }
+    if (!mapFramePending) {
+      mapFramePending = true;
+      window.requestAnimationFrame(updateMap);
     }
   });
-  document.getElementById("epClose").addEventListener("click", closeEP);
-  document.getElementById("epSkip").addEventListener("click", closeEP);
-  document.getElementById("epOverlay").addEventListener("click", closeEP);
-  document.getElementById("epContact").addEventListener("click", closeEP);
+  window.addEventListener("resize", function() {
+    if (!mapFramePending) {
+      mapFramePending = true;
+      window.requestAnimationFrame(updateMap);
+    }
+  });
+  mapSteps.forEach(function(step) {
+    step.addEventListener("click", function() {
+      var target = document.getElementById(step.getAttribute("data-target"));
+      if (!target) return;
+      var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 92), behavior: behavior });
+    });
+  });
+  updateMap();
+
+  /* VARA PROJECT GUIDE */
+  var varaLauncher = document.getElementById("varaLauncher");
+  var varaPanel = document.getElementById("varaPanel");
+  var varaConversation = document.getElementById("varaConversation");
+  var varaForm = document.getElementById("varaForm");
+  var varaInput = document.getElementById("varaInput");
+  var varaSend = document.getElementById("varaSend");
+  var varaSuggestions = Array.prototype.slice.call(document.querySelectorAll(".vara-suggestion"));
+  var varaHistory = [];
+
+  function setVaraOpen(isOpen, restoreFocus) {
+    varaPanel.hidden = !isOpen;
+    varaLauncher.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) varaInput.focus();
+    else if (restoreFocus) varaLauncher.focus();
+  }
+
+  function appendVaraMessage(role, message, isError) {
+    var bubble = document.createElement("div");
+    bubble.className = "vara-bubble " + (isError ? "vara-bubble-error" : "vara-bubble-" + role);
+    bubble.textContent = message;
+    varaConversation.appendChild(bubble);
+    varaConversation.scrollTop = varaConversation.scrollHeight;
+    return bubble;
+  }
+
+  async function sendVaraMessage(message) {
+    var content = message.trim();
+    if (!content || varaSend.disabled) return;
+
+    var requestHistory = varaHistory.concat({ role: "user", content: content }).slice(-12);
+    appendVaraMessage("user", content);
+    varaInput.value = "";
+    varaInput.disabled = true;
+    varaSend.disabled = true;
+    varaConversation.setAttribute("aria-busy", "true");
+    var pendingMessage = appendVaraMessage("assistant", "Vara is thinking...");
+
+    try {
+      var response = await fetch("/api/vara", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: requestHistory })
+      });
+      var result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("Vara couldn't connect just now. Please try again later.");
+      }
+      if (!response.ok) throw new Error(result.error || "Vara couldn't answer just now. Please try again.");
+      if (typeof result.reply !== "string" || !result.reply.trim()) {
+        throw new Error("Vara couldn't answer just now. Please try again.");
+      }
+      varaHistory = requestHistory.concat({ role: "assistant", content: result.reply }).slice(-12);
+      pendingMessage.textContent = result.reply;
+    } catch (error) {
+      pendingMessage.classList.add("vara-bubble-error");
+      pendingMessage.classList.remove("vara-bubble-assistant");
+      pendingMessage.textContent = error instanceof TypeError
+        ? "I couldn't reach the AI service. Please try again later or contact softvara328@gmail.com."
+        : error.message;
+    } finally {
+      varaInput.disabled = false;
+      varaSend.disabled = false;
+      varaConversation.setAttribute("aria-busy", "false");
+      varaInput.focus();
+    }
+  }
+
+  varaLauncher.addEventListener("click", function() {
+    setVaraOpen(varaPanel.hidden, true);
+  });
+  document.getElementById("waAskVara").addEventListener("click", function() {
+    if (varaPanel.hidden) setVaraOpen(true, true);
+    else varaInput.focus();
+  });
+  document.getElementById("varaClose").addEventListener("click", function() {
+    setVaraOpen(false, true);
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key !== "Escape") return;
+    if (articleDialog && articleDialog.open) {
+      event.preventDefault();
+      articleDialog.close();
+      return;
+    }
+    if (!varaPanel.hidden) setVaraOpen(false, true);
+  });
+  varaForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendVaraMessage(varaInput.value);
+  });
+  varaSuggestions.forEach(function(suggestion) {
+    suggestion.addEventListener("click", function() {
+      sendVaraMessage(suggestion.getAttribute("data-prompt"));
+    });
+  });
 
   /* FAQ */
   document.querySelectorAll(".fq").forEach(function(q) {
@@ -933,6 +1624,77 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
       document.querySelectorAll(".fi").forEach(function(i) { i.classList.remove("open"); });
       if (!open) item.classList.add("open");
     });
+  });
+
+  /* FIELD NOTES */
+  var articleDialog = document.getElementById("articleDialog");
+  var articleMeta = document.getElementById("articleMeta");
+  var articleTitle = document.getElementById("articleTitle");
+  var articleLead = document.getElementById("articleLead");
+  var articleBody = document.getElementById("articleBody");
+  var articleData = [
+    {
+      title: "Web App vs Mobile App: Which Does Your Ghanaian Startup Actually Need?",
+      meta: "STARTUPS · PRODUCT STRATEGY",
+      lead: "The best first product is the one your customers can reach, understand, and return to.",
+      sections: [
+        {heading: "Start with the user's moment", text: "Write down what someone needs to do, where they will be, and how often they will do it. A product used occasionally through a shared link has different needs from a tool used every morning on the move."},
+        {heading: "A web app is a practical first step", text: "A responsive web app opens from a link, works across devices, and can be updated without asking people to install a new version. It is often a good fit for booking, dashboards, marketplaces, and products still finding their audience."},
+        {heading: "Choose mobile when the experience calls for it", text: "A mobile app can make sense when frequent use, push notifications, offline tasks, or deeper access to device features are central to the product. The install is worth asking for when it gives people a noticeably better experience."},
+        {heading: "Prove one path before building two", text: "Map the smallest useful journey, show it to real users, and learn where they hesitate. Start with one well-made surface; add another when user feedback and product needs justify the extra cost and upkeep."}
+      ]
+    },
+    {
+      title: "Why Ghana's Public Sector Needs Custom Software",
+      meta: "PUBLIC TECH · DIGITAL SERVICES",
+      lead: "Good public software should fit the service and the people who rely on it—not force them into a generic workflow.",
+      sections: [
+        {heading: "Map the service before choosing a system", text: "Start with the real journey: who submits a request, who reviews it, what evidence is needed, and how someone checks progress. A clear map helps teams decide what to configure, what to integrate, and what actually needs custom development."},
+        {heading: "Design for local operating conditions", text: "Staff may use different devices, networks, and levels of digital experience. Clear language, accessible screens, sensible mobile layouts, and graceful handling of interrupted connections make a service easier to use in practice."},
+        {heading: "Make trust visible in the architecture", text: "Role-based access, careful data collection, useful audit trails, and secure integrations help protect records while making responsibilities clear. Security and privacy should be considered from the first design review, not added as a final checkbox."},
+        {heading: "Plan for ownership after launch", text: "A successful system needs documentation, support, and a realistic handover plan. Agree on who maintains it, how changes are approved, and how data can be exported or connected to future services."}
+      ]
+    },
+    {
+      title: "5 Security Mistakes Businesses Make When Building Their First App",
+      meta: "ENGINEERING · APPLICATION SECURITY",
+      lead: "Security is a series of everyday engineering decisions. These five habits are easier to fix before launch.",
+      sections: [
+        {heading: "1. Trusting the browser to enforce rules", text: "Client-side checks improve usability, but they do not protect data. Validate requests and enforce permissions again on the server for every sensitive action."},
+        {heading: "2. Putting secrets in the codebase", text: "API keys and database credentials do not belong in source files or frontend bundles. Keep secrets in the deployment environment, limit their access, and rotate them if they are exposed."},
+        {heading: "3. Forgetting dependency maintenance", text: "Packages can introduce known vulnerabilities as they age. Keep an inventory of dependencies, review update notices, and include routine patching in the team's release process."},
+        {heading: "4. Adding authorization at the last minute", text: "Decide early which roles can read, edit, approve, and export each kind of information. Test those boundaries with different accounts, especially around administrative actions."},
+        {heading: "5. Never testing a recovery", text: "A backup is only useful if it can be restored. Practice recovery, protect access to backups, and decide how the team will notice and respond to unusual activity."}
+      ]
+    }
+  ];
+  document.querySelectorAll(".article-open").forEach(function(button) {
+    button.addEventListener("click", function() {
+      var article = articleData[Number(button.getAttribute("data-article-index"))];
+      if (!article) return;
+      articleMeta.textContent = article.meta;
+      articleTitle.textContent = article.title;
+      articleLead.textContent = article.lead;
+      while (articleBody.firstChild) articleBody.removeChild(articleBody.firstChild);
+      article.sections.forEach(function(section) {
+        var heading = document.createElement("h3");
+        heading.textContent = section.heading;
+        var paragraph = document.createElement("p");
+        paragraph.textContent = section.text;
+        articleBody.appendChild(heading);
+        articleBody.appendChild(paragraph);
+      });
+      articleDialog.showModal();
+    });
+  });
+  articleDialog.querySelector(".article-close").addEventListener("click", function() {
+    articleDialog.close();
+  });
+  articleDialog.addEventListener("click", function(event) {
+    if (event.target === articleDialog) articleDialog.close();
+  });
+  document.getElementById("articleCta").addEventListener("click", function() {
+    articleDialog.close();
   });
 
   /* FORM SUBMIT */
@@ -1013,7 +1775,11 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
   /* FADE IN */
   var obs = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "translateY(0)"; }
+      if (e.isIntersecting) {
+        e.target.style.opacity = "1";
+        e.target.style.transform = "translateY(0)";
+        if (e.target.classList.contains("tc")) e.target.classList.add("is-visible");
+      }
     });
   }, { threshold: 0.08 });
   document.querySelectorAll(".svc-card,.secc,.pc,.t-card,.wp,.tc,.bc,.pr-card,.lp,.cc,.tech-cat").forEach(function(el) {
