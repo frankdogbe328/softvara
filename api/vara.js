@@ -95,11 +95,29 @@ module.exports = async function handler(req, res) {
     }
 
     if (!providerResponse.ok) {
-      console.error("Vara AI provider request failed.", { status: providerResponse.status });
-      return res.status(providerResponse.status === 429 ? 429 : 502).json({
-        error: providerResponse.status === 429
-          ? "Vara is getting a lot of questions right now. Please try again shortly."
-          : "Vara couldn't connect just now. Please try again or contact softvara328@gmail.com."
+      const providerError = result && typeof result.error === "object" ? result.error : {};
+      const errorCode = typeof providerError.code === "string" ? providerError.code : "";
+      const errorType = typeof providerError.type === "string" ? providerError.type : "";
+      const quotaUnavailable = errorCode === "insufficient_quota" || errorType === "insufficient_quota";
+
+      console.error("Vara AI provider request failed.", {
+        status: providerResponse.status,
+        code: errorCode || null,
+        type: errorType || null
+      });
+
+      if (quotaUnavailable) {
+        return res.status(503).json({
+          error: "Vara is temporarily unavailable. Please contact the Softvara team directly."
+        });
+      }
+      if (providerResponse.status === 429) {
+        return res.status(429).json({
+          error: "Vara can't respond right now. Please try again shortly."
+        });
+      }
+      return res.status(502).json({
+        error: "Vara couldn't connect just now. Please try again or contact softvara328@gmail.com."
       });
     }
 

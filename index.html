@@ -482,6 +482,8 @@ nav{background:rgba(243,240,232,.94)!important;border-bottom-color:var(--border)
 .hero-note-meta div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:12px}
 .hero-note-meta span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted)}
 .hero-note-meta strong{font-size:12px;color:var(--text);text-align:right}
+.hero-vara-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 10px;border:1px solid var(--gold-pale);background:transparent;color:var(--text);font:600 11px var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+.hero-vara-cta:hover{border-color:var(--gold);background:var(--dark-2)}
 .hero-note{box-shadow:0 14px 38px rgba(84,59,37,.08)}
 .hero-badge{display:none}
 .live-badge{border:0;border-left:2px solid var(--blue);border-radius:0;background:transparent;padding:4px 0 4px 12px;margin-bottom:28px}
@@ -503,6 +505,26 @@ nav{background:rgba(243,240,232,.94)!important;border-bottom-color:var(--border)
 #services,#portfolio,#team,#faq,#cta,#contact{background:var(--dark)}
 #techstack,#pricing,#compare,#why,#cases,#sectors,#testi,#blog,#about{background:var(--dark-3)}
 .svc-grid{background:var(--border);border-color:var(--border);border-radius:0;counter-reset:service}
+#process{background:var(--dark-3)}
+.process-intro{max-width:620px}
+.process-intro p{max-width:520px;margin-top:16px}
+.process-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:52px;border-top:1px solid var(--border)}
+.process-step{position:relative;padding:24px 18px 8px 0}
+.process-step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border:2px solid var(--dark-3);border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.process-num{font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.process-step h3{margin:8px 0;font-size:1rem;color:var(--text)}
+.process-step p{font-size:12px;line-height:1.7}
+.process-cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:12px;font-weight:700;color:var(--blue)}
+.process-cta:hover{color:var(--text)}
+@media(max-width:960px){
+  .process-track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+}
+@media(max-width:600px){
+  .process-track{grid-template-columns:1fr;gap:0;margin-top:36px;border-top:0}
+  .process-step{margin-left:4px;padding:0 0 24px 22px;border-left:1px solid var(--border)}
+  .process-step:last-child{border-left-color:transparent}
+  .process-step::before{top:3px;left:-5px}
+}
 .svc-card{counter-increment:service;background:var(--dark-3);border-radius:0;transition:background .3s,box-shadow .3s;isolation:isolate}
 .svc-card::before{content:"0" counter(service);display:block;position:absolute;top:25px;right:28px;width:auto;height:auto;background:none;color:var(--gold);font:700 10px var(--body);letter-spacing:.12em;transform:none;transition:none}
 .svc-card::after{content:'';position:absolute;right:-80px;bottom:-90px;z-index:0;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow),transparent 68%);opacity:0;transition:opacity .35s;pointer-events:none}
@@ -760,6 +782,7 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   .scroll-map{display:none}
 }
 @media(max-width:767px){
+  #btt{display:none}
   .scroll-map,.scroll-map.visible{
     display:block;
     top:auto;
@@ -773,12 +796,12 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   }
   .scroll-map.visible{transform:translateY(0)}
   .map-head,.map-foot,.map-road{display:none}
-  .map-steps{display:flex;min-height:54px;padding:5px 4px 0}
+  .map-steps{display:flex;min-height:28px;padding:1px 4px 0}
   .map-steps::before,.map-steps::after{
     content:'';
     position:absolute;
     z-index:0;
-    top:12px;
+    top:6px;
     left:10%;
     height:2px;
   }
@@ -788,16 +811,16 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   .map-step{
     z-index:1;
     flex:1;
-    height:48px;
+    height:24px;
     justify-content:center;
-    padding:13px 0 0;
+    padding:9px 0 0;
     text-align:center;
   }
   .map-step::before{
     left:50%;
-    top:3px;
-    width:8px;
-    height:8px;
+    top:0;
+    width:6px;
+    height:6px;
     transform:translateX(-50%);
     border-width:2px;
     background:var(--dark);
@@ -805,15 +828,18 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   .map-step:hover::before,.map-step.active::before,.map-step.passed::before{transform:translateX(-50%) scale(1.12)}
   .map-step-copy{gap:0}
   .map-step-num{display:none}
-  .map-step-name{font-family:var(--body);font-size:9px;font-weight:700}
+  .map-step-name{font-family:var(--body);font-size:8px;font-weight:700;line-height:1.1}
   #btt{bottom:78px}
 }
 
 .vara-assets{position:absolute;width:0;height:0;overflow:hidden}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vara-nav-launcher{display:none;place-items:center;width:38px;height:38px;flex:0 0 38px;padding:3px;border:1px solid var(--gold-pale);background:var(--dark-3);cursor:pointer}
+.vara-nav-launcher svg{width:32px;height:30px}
+.vara-nav-launcher:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .vara-launcher{
   position:fixed;
-  z-index:180;
+  z-index:310;
   right:22px;
   bottom:84px;
   display:flex;
@@ -828,6 +854,8 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   transition:transform .2s,border-color .2s,box-shadow .2s;
 }
 .vara-launcher:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 12px 34px rgba(25,29,24,.18)}
+.vara-launcher.is-in-hero{visibility:hidden;pointer-events:none}
+.vara-launcher[aria-expanded="true"]{visibility:hidden;opacity:0;pointer-events:none}
 .vara-launcher:focus-visible,.vara-close:focus-visible,.vara-suggestion:focus-visible,.vara-send:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .vara-launcher-art{display:grid;place-items:center;width:52px;height:52px;background:var(--dark-2);border:1px solid var(--gold-pale);border-radius:50%;overflow:hidden}
 .vara-launcher-art svg{width:58px;height:54px}
@@ -836,7 +864,7 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
 .vara-launcher-copy span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
 .vara-panel{
   position:fixed;
-  z-index:181;
+  z-index:320;
   right:22px;
   bottom:154px;
   width:min(350px,calc(100vw - 24px));
@@ -861,6 +889,9 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
 .vara-bubble-assistant{align-self:flex-start;border-left:2px solid var(--gold);background:#f5efe2;color:var(--text)}
 .vara-bubble-user{align-self:flex-end;background:#eee3cc;color:var(--text)}
 .vara-bubble-error{align-self:flex-start;border-left:2px solid #a24f38;background:#f5e9df;color:#713d2c}
+.vara-error-actions{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.vara-error-actions a{padding:7px 10px;border:1px solid var(--gold-pale);color:var(--text);font-size:10px;font-weight:700;text-decoration:none}
+.vara-error-actions a:hover{border-color:var(--gold);background:#f5efe2}
 .vara-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .vara-suggestion{padding:6px 9px;border:1px solid var(--gold-pale);background:transparent;color:var(--blue);font:600 10px var(--body);cursor:pointer;transition:background .2s,border-color .2s}
 .vara-suggestion:hover{border-color:var(--gold);background:#f5efe2}
@@ -872,11 +903,16 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
 .vara-send:disabled{opacity:.55;cursor:wait}
 .vara-privacy{margin:9px 2px 0;font-size:9px;line-height:1.5;color:var(--text-muted)}
 @media(max-width:767px){
-  .vara-launcher{right:auto;left:12px;bottom:74px;width:56px;height:56px;justify-content:center;padding:2px;border-radius:50%}
+  body{padding-bottom:42px}
+  .vara-nav-launcher{display:grid;margin-left:auto}
+  .vara-launcher{display:none}
   .vara-launcher-art{width:48px;height:48px}
   .vara-launcher-art svg{width:54px;height:50px}
   .vara-launcher-copy{display:none}
-  .vara-panel{right:12px;bottom:140px;left:12px;width:auto;padding:16px}
+  .vara-panel{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;width:auto;max-height:min(72vh,620px);max-height:min(72dvh,620px);display:flex;flex-direction:column;overflow:hidden;padding:16px}
+  .vara-panel[hidden]{display:none}
+  .vara-panel-head,.vara-suggestions,.vara-form,.vara-privacy{flex:0 0 auto}
+  .vara-conversation{flex:1;min-height:0;max-height:none}
 }
 @media(prefers-reduced-motion:reduce){
   .vara-launcher,.vara-panel,.vara-send,.vara-suggestion{animation:none;transition:none}
@@ -935,8 +971,8 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   </svg>
   <ol class="map-steps">
     <li><button class="map-step" type="button" data-map-step="0" data-target="hero" aria-label="01 Discover: go to the top"><span class="map-step-copy"><span class="map-step-num">01 / START</span><span class="map-step-name">Discover</span></span></button></li>
-    <li><button class="map-step" type="button" data-map-step="1" data-target="services" aria-label="02 Design: go to services"><span class="map-step-copy"><span class="map-step-num">02 / PLAN</span><span class="map-step-name">Design</span></span></button></li>
-    <li><button class="map-step" type="button" data-map-step="2" data-target="portfolio" aria-label="03 Build: go to selected work"><span class="map-step-copy"><span class="map-step-num">03 / BUILD</span><span class="map-step-name">Build</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="1" data-target="portfolio" aria-label="02 Explore: go to selected work"><span class="map-step-copy"><span class="map-step-num">02 / EXPLORE</span><span class="map-step-name">Explore</span></span></button></li>
+    <li><button class="map-step" type="button" data-map-step="2" data-target="process" aria-label="03 Plan: go to the project process"><span class="map-step-copy"><span class="map-step-num">03 / PLAN</span><span class="map-step-name">Plan</span></span></button></li>
     <li><button class="map-step" type="button" data-map-step="3" data-target="cases" aria-label="04 Ship: go to case studies"><span class="map-step-copy"><span class="map-step-num">04 / SHIP</span><span class="map-step-name">Ship</span></span></button></li>
     <li><button class="map-step" type="button" data-map-step="4" data-target="contact" aria-label="05 Grow: go to contact"><span class="map-step-copy"><span class="map-step-num">05 / GROW</span><span class="map-step-name">Grow</span></span></button></li>
   </ol>
@@ -984,6 +1020,9 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
     <div class="nav-right">
       <a href="#contact" class="btn btn-p">Start a Project</a>
     </div>
+    <button class="vara-nav-launcher" id="varaNavLauncher" type="button" aria-label="Open Vara AI assistant" aria-controls="varaPanel" aria-expanded="false">
+      <svg viewBox="0 0 220 180" aria-hidden="true"><use href="#vara-elephant"></use></svg>
+    </button>
     <button class="hamburger" id="ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -1010,18 +1049,19 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
       <div class="hero-content">
         <div class="live-badge"><div class="live-dot"></div>Software studio in <strong>Accra</strong></div>
         <h1>Useful software, <span class="accent">built properly.</span></h1>
-        <p class="hero-sub">We design and develop dependable web, mobile, and enterprise products for ambitious businesses across Ghana and beyond.</p>
+        <p class="hero-sub">We design and build dependable web, mobile, and enterprise software for businesses, schools, and institutions in Ghana and beyond.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-p">Tell us about your project &#8594;</a>
           <a href="#portfolio" class="btn btn-o">View selected work</a>
         </div>
       </div>
-      <aside class="hero-note" aria-label="How we work">
+      <aside class="hero-note" aria-label="Meet Vara, the Softvara AI assistant">
         <div class="hero-note-top"><span>SOFTVARA AI ASSISTANT</span><span>MEET VARA</span></div>
         <div class="vara-art"><svg viewBox="0 0 220 180" role="img" aria-label="Vara, Softvara's baby elephant mascot"><use href="#vara-elephant"></use></svg></div>
         <div class="hero-note-content">
           <h2 class="vara-name">Vara<span>Little elephant. Big ideas.</span></h2>
           <p class="hero-note-copy">A friendly AI guide for your first steps with Softvara.</p>
+          <button class="hero-vara-cta" id="heroAskVara" type="button">Ask Vara about your project <span aria-hidden="true">&#8594;</span></button>
         </div>
         <div class="hero-note-meta">
           <div><span>Here to help</span><strong>Find your next step</strong></div>
@@ -1059,6 +1099,20 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   </div>
 </div>
 
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="port-hdr"><div><div class="sl">Our Work</div><h2>Projects that perform.</h2></div><a href="#contact" class="btn btn-o">Discuss Your Project &#8594;</a></div>
+    <div class="port-grid">
+      <div class="pc feat"><div class="pt bg1"><div class="school-preview" aria-hidden="true"><div class="school-preview-bar"><span class="school-wordmark">school<span>link</span></span><span class="school-preview-pill">ACADEMIC PORTAL</span></div><div class="school-preview-content"><div class="school-preview-sidebar"><span></span><span></span><span></span><span></span><span></span></div><div class="school-preview-main"><span>MONDAY &middot; OVERVIEW</span><strong>Good morning, Admin</strong><div class="school-preview-stats"><span><small>STUDENTS</small><b>Records</b></span><span><small>ATTENDANCE</small><b>Daily view</b></span><span><small>FEES</small><b>Track status</b></span></div></div></div></div></div><div class="pi"><div class="ptag">Education &middot; Web Platform</div><h3>SchoolLink &#8212; School Management System</h3><p>Full portal covering enrollment, attendance, results, and fee payments for a private institution in Accra.</p><div class="ptch"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></div></div>
+      <div class="pc"><div class="pt bg2"><div class="gl"></div><div class="pe">&#128722;</div></div><div class="pi"><div class="ptag">E-Commerce &middot; Mobile App</div><h3>MarketGo &#8212; Vendor Marketplace App</h3><p>Android &amp; iOS marketplace connecting local SME vendors with buyers nationwide.</p><div class="ptch"><span class="chip">Flutter</span><span class="chip">Firebase</span></div></div></div>
+      <div class="pc"><div class="pt bg3"><div class="gl"></div><div class="pe">&#128202;</div></div><div class="pi"><div class="ptag">Government &middot; Data System</div><h3>CivicTrack &#8212; Public Project Dashboard</h3><p>Real-time dashboard for government infrastructure projects and procurement.</p><div class="ptch"><span class="chip">Vue.js</span><span class="chip">Django</span></div></div></div>
+      <div class="pc"><div class="pt bg4"><div class="gl"></div><div class="pe">&#128188;</div></div><div class="pi"><div class="ptag">Startup &middot; SaaS</div><h3>HRFlow &#8212; HR &amp; Payroll SaaS</h3><p>Cloud HR platform for Ghanaian SMEs &#8212; payroll, leave, contracts in one place.</p><div class="ptch"><span class="chip">Next.js</span><span class="chip">Laravel</span></div></div></div>
+      <div class="pc"><div class="pt bg5"><div class="gl"></div><div class="pe">&#128666;</div></div><div class="pi"><div class="ptag">Logistics &middot; Desktop &amp; Mobile</div><h3>FleetOps &#8212; Logistics Management</h3><p>Fleet tracking, delivery scheduling, and invoice management for a transport company.</p><div class="ptch"><span class="chip">Electron</span><span class="chip">Flutter</span></div></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section class="section" id="services">
   <div class="container">
@@ -1075,6 +1129,25 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
       <div class="svc-card"><div class="svc-ic">&#128187;</div><h3>Desktop Software</h3><p>Windows, macOS, and cross-platform desktop apps for businesses needing powerful offline-capable tools.</p><div class="svc-tag">Electron &middot; Tauri &middot; .NET &middot; PyQt</div></div>
       <div class="svc-card"><div class="svc-ic">&#128295;</div><h3>Maintenance &amp; Support</h3><p>Ongoing monitoring, bug fixes, security updates, and feature additions &#8212; so your software never falls behind.</p><div class="svc-tag">SLA Support &middot; Performance &middot; Security Audits</div></div>
     </div>
+  </div>
+</section>
+
+<!-- PROJECT PROCESS -->
+<section class="section process-section" id="process">
+  <div class="container">
+    <div class="process-intro">
+      <div class="sl">How We Work</div>
+      <h2>A clear path from idea to launch.</h2>
+      <p>Stay in the loop from the first conversation through release and what comes next.</p>
+    </div>
+    <div class="process-track">
+      <article class="process-step"><span class="process-num">01 / DISCOVER</span><h3>Understand the need</h3><p>We listen to your goals, users, and constraints before shaping a solution.</p></article>
+      <article class="process-step"><span class="process-num">02 / DESIGN</span><h3>Plan the right build</h3><p>We map the experience, define scope, and agree on a practical direction.</p></article>
+      <article class="process-step"><span class="process-num">03 / BUILD</span><h3>Make progress visible</h3><p>We build in clear milestones and share working progress for feedback.</p></article>
+      <article class="process-step"><span class="process-num">04 / SHIP</span><h3>Test and launch</h3><p>We prepare the release and hand over the software and its source code.</p></article>
+      <article class="process-step"><span class="process-num">05 / GROW</span><h3>Keep improving</h3><p>We can continue with maintenance, fixes, and future improvements.</p></article>
+    </div>
+    <a class="process-cta" href="#contact">Talk through your first step <span aria-hidden="true">&#8594;</span></a>
   </div>
 </section>
 
@@ -1173,20 +1246,6 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
         </div>
         <div class="wc-acc"><div class="num">48h</div><div class="lbl">From first call to kickoff</div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="section" id="portfolio">
-  <div class="container">
-    <div class="port-hdr"><div><div class="sl">Our Work</div><h2>Projects that perform.</h2></div><a href="#contact" class="btn btn-o">Discuss Your Project &#8594;</a></div>
-    <div class="port-grid">
-      <div class="pc feat"><div class="pt bg1"><div class="school-preview" aria-hidden="true"><div class="school-preview-bar"><span class="school-wordmark">school<span>link</span></span><span class="school-preview-pill">ACADEMIC PORTAL</span></div><div class="school-preview-content"><div class="school-preview-sidebar"><span></span><span></span><span></span><span></span><span></span></div><div class="school-preview-main"><span>MONDAY &middot; OVERVIEW</span><strong>Good morning, Admin</strong><div class="school-preview-stats"><span><small>STUDENTS</small><b>Records</b></span><span><small>ATTENDANCE</small><b>Daily view</b></span><span><small>FEES</small><b>Track status</b></span></div></div></div></div></div><div class="pi"><div class="ptag">Education &middot; Web Platform</div><h3>SchoolLink &#8212; School Management System</h3><p>Full portal covering enrollment, attendance, results, and fee payments for a private institution in Accra.</p><div class="ptch"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></div></div>
-      <div class="pc"><div class="pt bg2"><div class="gl"></div><div class="pe">&#128722;</div></div><div class="pi"><div class="ptag">E-Commerce &middot; Mobile App</div><h3>MarketGo &#8212; Vendor Marketplace App</h3><p>Android &amp; iOS marketplace connecting local SME vendors with buyers nationwide.</p><div class="ptch"><span class="chip">Flutter</span><span class="chip">Firebase</span></div></div></div>
-      <div class="pc"><div class="pt bg3"><div class="gl"></div><div class="pe">&#128202;</div></div><div class="pi"><div class="ptag">Government &middot; Data System</div><h3>CivicTrack &#8212; Public Project Dashboard</h3><p>Real-time dashboard for government infrastructure projects and procurement.</p><div class="ptch"><span class="chip">Vue.js</span><span class="chip">Django</span></div></div></div>
-      <div class="pc"><div class="pt bg4"><div class="gl"></div><div class="pe">&#128188;</div></div><div class="pi"><div class="ptag">Startup &middot; SaaS</div><h3>HRFlow &#8212; HR &amp; Payroll SaaS</h3><p>Cloud HR platform for Ghanaian SMEs &#8212; payroll, leave, contracts in one place.</p><div class="ptch"><span class="chip">Next.js</span><span class="chip">Laravel</span></div></div></div>
-      <div class="pc"><div class="pt bg5"><div class="gl"></div><div class="pe">&#128666;</div></div><div class="pi"><div class="ptag">Logistics &middot; Desktop &amp; Mobile</div><h3>FleetOps &#8212; Logistics Management</h3><p>Fleet tracking, delivery scheduling, and invoice management for a transport company.</p><div class="ptch"><span class="chip">Electron</span><span class="chip">Flutter</span></div></div></div>
     </div>
   </div>
 </section>
@@ -1519,6 +1578,7 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
 
   /* VARA PROJECT GUIDE */
   var varaLauncher = document.getElementById("varaLauncher");
+  var varaNavLauncher = document.getElementById("varaNavLauncher");
   var varaPanel = document.getElementById("varaPanel");
   var varaConversation = document.getElementById("varaConversation");
   var varaForm = document.getElementById("varaForm");
@@ -1526,12 +1586,19 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   var varaSend = document.getElementById("varaSend");
   var varaSuggestions = Array.prototype.slice.call(document.querySelectorAll(".vara-suggestion"));
   var varaHistory = [];
+  var varaReturnFocus = null;
 
   function setVaraOpen(isOpen, restoreFocus) {
     varaPanel.hidden = !isOpen;
     varaLauncher.setAttribute("aria-expanded", String(isOpen));
-    if (isOpen) varaInput.focus();
-    else if (restoreFocus) varaLauncher.focus();
+    varaNavLauncher.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      varaReturnFocus = document.activeElement;
+      varaInput.focus();
+    } else {
+      if (restoreFocus && varaReturnFocus instanceof HTMLElement) varaReturnFocus.focus();
+      varaReturnFocus = null;
+    }
   }
 
   function appendVaraMessage(role, message, isError) {
@@ -1541,6 +1608,26 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
     varaConversation.appendChild(bubble);
     varaConversation.scrollTop = varaConversation.scrollHeight;
     return bubble;
+  }
+
+  function appendVaraFallbackActions() {
+    var actions = document.createElement("div");
+    actions.className = "vara-error-actions";
+
+    var whatsapp = document.createElement("a");
+    whatsapp.href = "https://wa.me/233545326363?text=Hi%20Softvara%2C%20I%20need%20help%20with%20a%20project.";
+    whatsapp.target = "_blank";
+    whatsapp.rel = "noopener noreferrer";
+    whatsapp.textContent = "WhatsApp Softvara";
+
+    var email = document.createElement("a");
+    email.href = "mailto:softvara328@gmail.com?subject=Question%20for%20Softvara";
+    email.textContent = "Email us";
+
+    actions.appendChild(whatsapp);
+    actions.appendChild(email);
+    varaConversation.appendChild(actions);
+    varaConversation.scrollTop = varaConversation.scrollHeight;
   }
 
   async function sendVaraMessage(message) {
@@ -1577,8 +1664,9 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
       pendingMessage.classList.add("vara-bubble-error");
       pendingMessage.classList.remove("vara-bubble-assistant");
       pendingMessage.textContent = error instanceof TypeError
-        ? "I couldn't reach the AI service. Please try again later or contact softvara328@gmail.com."
+        ? "Vara is temporarily unavailable. You can reach the Softvara team directly."
         : error.message;
+      appendVaraFallbackActions();
     } finally {
       varaInput.disabled = false;
       varaSend.disabled = false;
@@ -1590,13 +1678,24 @@ footer p,footer .fc ul a{color:rgba(255,255,255,.68)}
   varaLauncher.addEventListener("click", function() {
     setVaraOpen(varaPanel.hidden, true);
   });
-  document.getElementById("waAskVara").addEventListener("click", function() {
+  function openVara() {
     if (varaPanel.hidden) setVaraOpen(true, true);
     else varaInput.focus();
-  });
+  }
+  document.getElementById("waAskVara").addEventListener("click", openVara);
+  document.getElementById("heroAskVara").addEventListener("click", openVara);
+  varaNavLauncher.addEventListener("click", openVara);
   document.getElementById("varaClose").addEventListener("click", function() {
     setVaraOpen(false, true);
   });
+  var heroSection = document.getElementById("hero");
+  if ("IntersectionObserver" in window && heroSection) {
+    varaLauncher.classList.add("is-in-hero");
+    var heroVaraObserver = new IntersectionObserver(function(entries) {
+      varaLauncher.classList.toggle("is-in-hero", entries[0].isIntersecting);
+    }, { threshold: 0.2 });
+    heroVaraObserver.observe(heroSection);
+  }
   document.addEventListener("keydown", function(event) {
     if (event.key !== "Escape") return;
     if (articleDialog && articleDialog.open) {
