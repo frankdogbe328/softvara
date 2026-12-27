@@ -13,8 +13,8 @@
     "memory-match": {
       title: "Memory Match",
       category: "A LITTLE PUZZLE BREAK",
-      description: "Find every matching pair. The fewer turns you need, the brighter your score.",
-      tip: "Flip two cards at a time. Pick a difficulty before you start, or change it between rounds.",
+      description: "Find every matching pair, keep an eye on the clock, and earn stars for a sharp round.",
+      tip: "Flip two cards at a time. Choose one of four difficulties, then try a timed challenge when you are ready.",
       label: "Round score"
     },
     "2048": {
@@ -225,12 +225,12 @@
 
   function gameTemplate(id) {
     if (id === "elephant-run") return '<div class="play-shell"><div class="runner-stage"><canvas class="runner-canvas" id="runner-canvas" width="960" height="330" tabindex="0" role="img" aria-label="Elephant Run game. Jump over obstacles and collect coins."></canvas><div class="runner-hud"><div class="runner-hud-stat"><span>DISTANCE</span><strong id="runner-distance">0 m</strong></div><div class="runner-hud-stat"><span>COINS</span><strong id="runner-coins">0</strong></div><div class="runner-hud-stat"><span>SCORE</span><strong id="runner-score">0</strong></div></div><div class="runner-overlay" id="runner-overlay"><div class="runner-message" id="runner-message"></div></div></div><div class="runner-controls"><p>SPACE · ↑ · W · TAP TO JUMP</p><div class="runner-control-buttons"><button type="button" id="runner-music" aria-pressed="false">♫ Music off</button><button type="button" id="runner-effects" aria-pressed="true">♪ Sound on</button><button type="button" id="runner-pause">Ⅱ Pause</button><button type="button" id="runner-restart">↻ Restart</button></div></div></div>';
-    if (id === "memory-match") return '<div class="memory-play-shell"><div class="memory-status"><div><span>MOVES</span><strong id="memory-moves">0</strong></div><div><span>PAIRS</span><strong id="memory-pairs">0 / 6</strong></div><div><span>ROUND SCORE</span><strong id="memory-score">0</strong></div></div><div class="memory-board" id="memory-board" role="group" aria-label="Memory Match cards"></div><div class="memory-result-banner" id="memory-result" aria-live="polite"></div></div>';
+    if (id === "memory-match") return '<div class="memory-play-shell"><div class="memory-status"><div><span>MOVES</span><strong id="memory-moves">0</strong></div><div><span>TIME</span><strong id="memory-time">00:00</strong></div><div><span>PAIRS</span><strong id="memory-pairs">0 / 8</strong></div><div><span>ROUND SCORE</span><strong id="memory-score">0</strong></div></div><div class="memory-board" id="memory-board" role="group" aria-label="Memory Match cards"></div><div class="memory-result-banner" id="memory-result" aria-live="polite"></div></div>';
     return '<div class="grid2048-shell"><div class="grid2048-top"><div class="grid2048-score"><div class="grid2048-score-box"><span>SCORE</span><strong id="merge-score">0</strong></div><div class="grid2048-score-box"><span>BEST</span><strong id="merge-best">0</strong></div></div><button type="button" id="merge-restart">↻ New game</button></div><div class="grid2048-board" id="merge-board" role="grid" aria-label="2048 puzzle board"></div><div class="grid2048-tools"><p>Swipe or use your arrow keys.</p><div><button type="button" id="merge-undo">↶ Undo</button></div></div><div class="grid2048-overlay" id="merge-overlay" hidden><div id="merge-overlay-content"></div></div></div>';
   }
 
   function gameToolbar(id) {
-    if (id === "memory-match") return '<div class="game-toolbar-group"><span class="game-toolbar-label">PICK A PACE</span><label class="sr-only" for="memory-difficulty">Memory Match difficulty</label><select id="memory-difficulty"><option value="easy">Easy · 12 cards</option><option value="steady" selected>Steady · 16 cards</option><option value="sharp">Sharp · 24 cards</option></select></div><div class="game-toolbar-group"><span class="game-toolbar-label">MATCH EVERY PAIR TO WIN</span><button type="button" id="memory-restart">↻ Shuffle cards</button></div>';
+    if (id === "memory-match") return '<div class="game-toolbar-group"><span class="game-toolbar-label">CHOOSE A LEVEL</span><label class="sr-only" for="memory-difficulty">Memory Match difficulty</label><select id="memory-difficulty"><option value="easy">Easy · 12 cards</option><option value="medium" selected>Medium · 16 cards</option><option value="hard">Hard · 20 cards</option><option value="expert">Expert · 24 cards</option></select><button type="button" id="memory-challenge" aria-pressed="false">◷ Timed challenge</button></div><div class="game-toolbar-group"><button type="button" id="memory-shuffle">⤨ Shuffle</button><button type="button" id="memory-restart">↻ Restart</button><button type="button" id="memory-music" aria-pressed="false">♫ Music off</button><button type="button" id="memory-sound" aria-pressed="true">♪ Sound on</button></div>';
     if (id === "2048") return '<div class="game-toolbar-group"><span class="game-toolbar-label">ONE UNDO AVAILABLE PER MOVE</span></div><div class="game-toolbar-group"><button type="button" id="merge-toolbar-restart">↻ New game</button></div>';
     return '<div class="game-toolbar-group"><span class="game-toolbar-label">JUMP OVER OBSTACLES · COLLECT THE GLOWING COINS</span></div><div class="game-toolbar-group"><span class="game-toolbar-label">SPEED PICKS UP AS YOU RUN</span></div>';
   }
@@ -446,6 +446,8 @@
     var mode = "ready";
     var savedRound = false;
     var cleaned = false;
+    var runClock = 0;
+    var dust = [];
 
     function resize() {
       var ratio = Math.min(2, window.devicePixelRatio || 1);
@@ -457,65 +459,260 @@
 
     function draw() {
       context.clearRect(0, 0, width, height);
-      context.fillStyle = "#c09b62";
+      var sky = context.createLinearGradient(0, 0, 0, ground);
+      sky.addColorStop(0, "#b99b72");
+      sky.addColorStop(0.62, "#d5bd91");
+      sky.addColorStop(1, "#e1c894");
+      context.fillStyle = sky;
       context.fillRect(0, 0, width, height);
-      context.fillStyle = "#f0c976";
+
+      var sunGlow = context.createRadialGradient(795, 71, 12, 795, 71, 112);
+      sunGlow.addColorStop(0, "rgba(255,231,173,.38)");
+      sunGlow.addColorStop(1, "rgba(255,231,173,0)");
+      context.fillStyle = sunGlow;
+      context.fillRect(680, 0, 230, 190);
+      context.fillStyle = "#f2dba8";
       context.beginPath();
-      context.arc(795, 71, 36, 0, Math.PI * 2);
+      context.arc(795, 71, 27, 0, Math.PI * 2);
       context.fill();
-      drawCloud(245, 77, 0.85);
-      drawCloud(582, 121, 0.62);
-      context.fillStyle = "#8b6944";
-      context.beginPath();
-      context.moveTo(0, 188); context.quadraticCurveTo(180, 129, 348, 183); context.quadraticCurveTo(549, 118, 740, 178); context.quadraticCurveTo(852, 141, 960, 165); context.lineTo(960, 280); context.lineTo(0, 280); context.closePath(); context.fill();
-      context.fillStyle = "#64805b";
-      context.beginPath();
-      context.moveTo(0, 215); context.quadraticCurveTo(190, 160, 385, 218); context.quadraticCurveTo(568, 178, 741, 214); context.quadraticCurveTo(856, 171, 960, 202); context.lineTo(960, 282); context.lineTo(0, 282); context.closePath(); context.fill();
-      context.fillStyle = "#4e3926";
+      drawCloud(220 - (distance * 0.08 % 1080), 79, 0.78);
+      drawCloud(575 - (distance * 0.05 % 1080), 119, 0.55);
+      drawHillLayer(distance * 0.12, 216, 44, "#a18a68");
+      drawHillLayer(distance * 0.24, 236, 27, "#798061");
+      drawTreeLine(distance * 0.42);
+
+      context.fillStyle = "#806344";
       context.fillRect(0, ground, width, height - ground);
-      context.fillStyle = "rgba(244,237,223,.16)";
-      context.fillRect(0, ground, width, 2);
-      for (var stripe = -20; stripe < width + 40; stripe += 74) {
-        var shift = mode === "running" ? distance % 74 : 0;
-        context.fillStyle = "rgba(240,201,118,.27)";
-        context.fillRect(stripe - shift, ground + 33, 33, 3);
-      }
-      context.fillStyle = "rgba(36,24,16,.2)";
+      context.fillStyle = "#6c5035";
       context.beginPath();
-      context.ellipse(player.x + 31, ground + 1, 29, 5, 0, 0, Math.PI * 2);
+      context.moveTo(0, ground + 8);
+      context.lineTo(width, ground + 2);
+      context.lineTo(width, height);
+      context.lineTo(0, height);
+      context.closePath();
       context.fill();
-      if (mascot.complete && mascot.naturalWidth) {
-        context.drawImage(mascot, player.x, player.y, player.size, player.size);
-      } else {
-        drawFallbackElephant(player.x, player.y);
+      context.fillStyle = "rgba(239,216,169,.36)";
+      context.fillRect(0, ground, width, 2);
+
+      for (var stone = 0; stone < 25; stone++) {
+        var stoneX = ((stone * 97 - distance * 7 + width * 2) % width);
+        var stoneY = ground + 20 + (stone * 19 % 52);
+        context.fillStyle = stone % 3 ? "rgba(216,190,149,.32)" : "rgba(49,36,25,.22)";
+        context.beginPath();
+        context.ellipse(stoneX, stoneY, 2 + stone % 3, 1.2, 0, 0, Math.PI * 2);
+        context.fill();
       }
-      obstacles.forEach(function (obstacle) {
-        context.fillStyle = "#352316";
-        context.fillRect(obstacle.x, ground - obstacle.height, obstacle.width, obstacle.height);
-        context.fillStyle = "#8d6944";
-        context.fillRect(obstacle.x + 5, ground - obstacle.height + 5, Math.max(6, obstacle.width - 10), 4);
+      for (var stripe = -24; stripe < width + 48; stripe += 74) {
+        var shift = distance * 8 % 74;
+        context.fillStyle = "rgba(224,197,151,.3)";
+        context.fillRect(stripe - shift, ground + 35, 25, 2);
+      }
+      for (var grass = -16; grass < width + 20; grass += 52) {
+        drawGrass(grass - (distance * 8 % 52), ground + 2, grass % 3 === 0 ? 1 : 0.7);
+      }
+
+      var lift = Math.max(0, ground - (player.y + player.size));
+      context.fillStyle = "rgba(36,24,16," + Math.max(0.06, 0.2 - lift / 950) + ")";
+      context.beginPath();
+      context.ellipse(player.x + 31, ground + 2, Math.max(13, 29 - lift * 0.12), Math.max(2, 5 - lift * 0.025), 0, 0, Math.PI * 2);
+      context.fill();
+
+      dust.forEach(function (particle) {
+        context.globalAlpha = Math.max(0, particle.life / particle.maxLife);
+        context.fillStyle = "#ddc49e";
+        context.beginPath();
+        context.ellipse(particle.x, particle.y, particle.size, particle.size * 0.58, 0, 0, Math.PI * 2);
+        context.fill();
       });
-      coins.forEach(function (coin) {
-        context.fillStyle = "rgba(240,201,118,.22)";
-        context.beginPath(); context.arc(coin.x, coin.y, 15, 0, Math.PI * 2); context.fill();
-        context.fillStyle = "#f0c976";
-        context.beginPath(); context.arc(coin.x, coin.y, 9, 0, Math.PI * 2); context.fill();
-        context.fillStyle = "#68441d";
-        context.font = "bold 10px Georgia";
-        context.textAlign = "center";
-        context.textBaseline = "middle";
-        context.fillText("S", coin.x, coin.y + 1);
-      });
+      context.globalAlpha = 1;
+
+      obstacles.forEach(drawObstacle);
+      coins.forEach(drawCoin);
+
+      var runBounce = mode === "running" && !player.jumping ? Math.sin(runClock * 17) * 1.2 : 0;
+      var lean = player.jumping ? Math.max(-0.1, Math.min(0.08, player.velocity / 6000)) : Math.sin(runClock * 17) * 0.012;
+      context.save();
+      context.translate(player.x + player.size / 2, player.y + player.size / 2 + runBounce);
+      context.rotate(lean);
+      if (mascot.complete && mascot.naturalWidth) {
+        context.globalCompositeOperation = "screen";
+        context.drawImage(mascot, -player.size / 2, -player.size / 2, player.size, player.size);
+        context.globalCompositeOperation = "source-over";
+      } else {
+        drawFallbackElephant(-player.size / 2, -player.size / 2);
+      }
+      context.restore();
     }
 
     function drawCloud(x, y, scale) {
-      context.fillStyle = "rgba(255,246,226,.57)";
+      context.fillStyle = "rgba(250,241,220,.28)";
       context.beginPath();
       context.arc(x, y, 13 * scale, 0, Math.PI * 2);
       context.arc(x + 16 * scale, y - 6 * scale, 18 * scale, 0, Math.PI * 2);
       context.arc(x + 36 * scale, y, 12 * scale, 0, Math.PI * 2);
       context.fill();
       context.fillRect(x - 1, y - 1, 38 * scale, 12 * scale);
+    }
+
+    function drawHillLayer(offset, baseline, rise, color) {
+      var shift = offset % 300;
+      context.fillStyle = color;
+      context.beginPath();
+      context.moveTo(-300, baseline);
+      for (var index = -1; index < 5; index++) {
+        var x = index * 300 - shift;
+        context.quadraticCurveTo(x + 120, baseline - rise, x + 300, baseline + (index % 2 ? -4 : 5));
+      }
+      context.lineTo(width, ground);
+      context.lineTo(0, ground);
+      context.closePath();
+      context.fill();
+    }
+
+    function drawTreeLine(offset) {
+      for (var index = -1; index < 7; index++) {
+        var x = index * 190 - (offset % 190);
+        var scale = 0.58 + (index + 2) % 3 * 0.11;
+        var base = 239 + (index % 2) * 4;
+        context.fillStyle = "rgba(51,54,39,.18)";
+        context.beginPath();
+        context.ellipse(x + 30 * scale, base + 1, 36 * scale, 5 * scale, 0, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#66563d";
+        context.beginPath();
+        context.moveTo(x + 24 * scale, base);
+        context.lineTo(x + 28 * scale, base - 57 * scale);
+        context.lineTo(x + 37 * scale, base - 57 * scale);
+        context.lineTo(x + 40 * scale, base);
+        context.closePath();
+        context.fill();
+        context.fillStyle = index % 2 ? "#586348" : "#66704e";
+        context.beginPath();
+        context.ellipse(x + 15 * scale, base - 54 * scale, 22 * scale, 19 * scale, -0.25, 0, Math.PI * 2);
+        context.ellipse(x + 39 * scale, base - 65 * scale, 27 * scale, 23 * scale, 0.12, 0, Math.PI * 2);
+        context.ellipse(x + 60 * scale, base - 49 * scale, 20 * scale, 17 * scale, 0.3, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "rgba(195,184,137,.18)";
+        context.beginPath();
+        context.ellipse(x + 31 * scale, base - 70 * scale, 12 * scale, 6 * scale, -0.3, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+
+    function drawGrass(x, y, scale) {
+      context.strokeStyle = "rgba(208,184,131,.53)";
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(x, y);
+      context.lineTo(x - 3 * scale, y - 5 * scale);
+      context.moveTo(x, y);
+      context.lineTo(x + 1 * scale, y - 7 * scale);
+      context.moveTo(x, y);
+      context.lineTo(x + 4 * scale, y - 4 * scale);
+      context.stroke();
+    }
+
+    function drawObstacle(obstacle) {
+      var top = ground - obstacle.height;
+      context.fillStyle = "rgba(36,24,16,.25)";
+      context.beginPath();
+      context.ellipse(obstacle.x + obstacle.width / 2, ground + 1, obstacle.width * 0.58, 4, 0, 0, Math.PI * 2);
+      context.fill();
+      if (obstacle.kind === "log") {
+        var bark = context.createLinearGradient(0, top, 0, ground);
+        bark.addColorStop(0, "#98734a");
+        bark.addColorStop(0.35, "#68472e");
+        bark.addColorStop(1, "#38291d");
+        context.fillStyle = bark;
+        context.beginPath();
+        context.moveTo(obstacle.x + 4, top + 3);
+        context.quadraticCurveTo(obstacle.x + obstacle.width / 2, top - 2, obstacle.x + obstacle.width - 2, top + 5);
+        context.lineTo(obstacle.x + obstacle.width - 1, ground - 3);
+        context.quadraticCurveTo(obstacle.x + obstacle.width / 2, ground + 2, obstacle.x + 2, ground - 2);
+        context.closePath();
+        context.fill();
+        context.strokeStyle = "rgba(225,190,137,.4)";
+        context.lineWidth = 1;
+        for (var groove = 0; groove < 3; groove++) {
+          var grooveX = obstacle.x + 8 + groove * (obstacle.width - 16) / 3;
+          context.beginPath();
+          context.moveTo(grooveX, top + 7);
+          context.quadraticCurveTo(grooveX - 3, top + obstacle.height / 2, grooveX + 1, ground - 5);
+          context.stroke();
+        }
+        context.fillStyle = "#c09a68";
+        context.beginPath();
+        context.ellipse(obstacle.x + obstacle.width - 3, top + obstacle.height / 2, 4, obstacle.height * 0.34, 0, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = "#755334";
+        context.beginPath();
+        context.ellipse(obstacle.x + obstacle.width - 3, top + obstacle.height / 2, 2, obstacle.height * 0.22, 0, 0, Math.PI * 2);
+        context.stroke();
+        return;
+      }
+      var rock = context.createLinearGradient(obstacle.x, top, obstacle.x + obstacle.width, ground);
+      rock.addColorStop(0, "#b39b79");
+      rock.addColorStop(0.48, "#77664f");
+      rock.addColorStop(1, "#4b3d2e");
+      context.fillStyle = rock;
+      context.beginPath();
+      context.moveTo(obstacle.x + 1, ground - 4);
+      context.lineTo(obstacle.x + 4, top + obstacle.height * 0.38);
+      context.lineTo(obstacle.x + obstacle.width * 0.27, top + 3);
+      context.lineTo(obstacle.x + obstacle.width * 0.71, top + 1);
+      context.lineTo(obstacle.x + obstacle.width - 2, top + obstacle.height * 0.42);
+      context.lineTo(obstacle.x + obstacle.width - 1, ground - 3);
+      context.closePath();
+      context.fill();
+      context.strokeStyle = "rgba(235,218,184,.28)";
+      context.beginPath();
+      context.moveTo(obstacle.x + obstacle.width * 0.26, top + obstacle.height * 0.38);
+      context.lineTo(obstacle.x + obstacle.width * 0.47, top + obstacle.height * 0.55);
+      context.lineTo(obstacle.x + obstacle.width * 0.39, ground - 6);
+      context.stroke();
+    }
+
+    function drawCoin(coin) {
+      var depth = Math.max(0.18, Math.abs(Math.cos(coin.phase)));
+      context.fillStyle = "rgba(40,27,15,.24)";
+      context.beginPath();
+      context.ellipse(coin.x, coin.y + 15, 9, 2, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#805528";
+      context.beginPath();
+      context.ellipse(coin.x, coin.y, 8 * depth, 11, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#d39a43";
+      context.beginPath();
+      context.ellipse(coin.x, coin.y - 1, 6.3 * depth, 9, 0, 0, Math.PI * 2);
+      context.fill();
+      if (depth > 0.52) {
+        context.fillStyle = "#65431f";
+        context.font = "bold 9px Georgia";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText("S", coin.x, coin.y);
+      }
+      context.strokeStyle = "rgba(255,232,171,.75)";
+      context.lineWidth = 1;
+      context.beginPath();
+      context.ellipse(coin.x, coin.y - 1, 4.5 * depth, 7, 0, -Math.PI * 0.75, -Math.PI * 0.2);
+      context.stroke();
+    }
+
+    function spawnDust(x, y, amount) {
+      for (var index = 0; index < amount; index++) {
+        var life = 0.24 + Math.random() * 0.2;
+        dust.push({
+          x: x + (Math.random() - 0.5) * 18,
+          y: y - Math.random() * 4,
+          velocityX: (Math.random() - 0.5) * 85,
+          velocityY: -20 - Math.random() * 55,
+          size: 2 + Math.random() * 3,
+          life: life,
+          maxLife: life
+        });
+      }
     }
 
     function drawFallbackElephant(x, y) {
@@ -551,6 +748,7 @@
     function finishRun() {
       if (mode !== "running") return;
       mode = "over";
+      spawnDust(player.x + player.size / 2, ground, 7);
       stopMusic();
       tone(155, 0.28, "triangle", 0.04);
       if (!savedRound) {
@@ -566,16 +764,19 @@
       if (mode !== "running" || player.jumping) return;
       player.velocity = -670;
       player.jumping = true;
+      spawnDust(player.x + player.size / 2, ground, 5);
       tone(540, 0.09, "sine", 0.04);
       if (navigator.vibrate) navigator.vibrate(14);
     }
 
     function update(delta) {
       var speed = 245 + Math.min(270, distance * 0.105);
+      runClock += delta;
       distance += speed * delta / 8;
       player.velocity += 1750 * delta;
       player.y += player.velocity * delta;
       if (player.y >= ground - player.size) {
+        if (player.jumping) spawnDust(player.x + player.size / 2, ground, 6);
         player.y = ground - player.size;
         player.velocity = 0;
         player.jumping = false;
@@ -584,11 +785,31 @@
       if (spawnClock >= Math.max(0.78, 1.35 - distance / 3200)) {
         spawnClock = 0;
         var obstacleHeight = 25 + Math.random() * 21;
-        obstacles.push({ x: width + 5, width: 22 + Math.random() * 17, height: obstacleHeight });
-        if (Math.random() > 0.42) coins.push({ x: width + 105, y: ground - obstacleHeight - 28 - Math.random() * 30 });
+        var obstacleWidth = 34 + Math.random() * 20;
+        obstacles.push({
+          x: width + 5,
+          width: obstacleWidth,
+          height: obstacleHeight,
+          kind: Math.random() > 0.48 ? "log" : "rock"
+        });
+        if (Math.random() > 0.42) coins.push({
+          x: width + obstacleWidth + 92,
+          y: ground - obstacleHeight - 28 - Math.random() * 30,
+          phase: Math.random() * Math.PI * 2
+        });
       }
       obstacles.forEach(function (obstacle) { obstacle.x -= speed * delta; });
-      coins.forEach(function (coin) { coin.x -= speed * delta; });
+      coins.forEach(function (coin) {
+        coin.x -= speed * delta;
+        coin.phase += delta * 4;
+      });
+      dust.forEach(function (particle) {
+        particle.x += particle.velocityX * delta;
+        particle.y += particle.velocityY * delta;
+        particle.velocityY += 150 * delta;
+        particle.life -= delta;
+      });
+      dust = dust.filter(function (particle) { return particle.life > 0; });
       obstacles = obstacles.filter(function (obstacle) { return obstacle.x + obstacle.width > -10; });
       coins = coins.filter(function (coin) { return coin.x > -15; });
       var playerLeft = player.x + 9, playerRight = player.x + player.size - 8;
@@ -648,9 +869,11 @@
       player.jumping = false;
       obstacles = [];
       coins = [];
+      dust = [];
       distance = 0;
       coinCount = 0;
       spawnClock = 0;
+      runClock = 0;
       lastTime = 0;
       savedRound = false;
       distanceLabel.textContent = "0 m";
@@ -713,60 +936,178 @@
   function mountMemory() {
     var board = document.getElementById("memory-board");
     var movesLabel = document.getElementById("memory-moves");
+    var timeLabel = document.getElementById("memory-time");
     var pairsLabel = document.getElementById("memory-pairs");
     var scoreLabel = document.getElementById("memory-score");
     var result = document.getElementById("memory-result");
     var difficulty = document.getElementById("memory-difficulty");
+    var challengeButton = document.getElementById("memory-challenge");
+    var shuffleButton = document.getElementById("memory-shuffle");
+    var restartButton = document.getElementById("memory-restart");
+    var musicButton = document.getElementById("memory-music");
+    var soundButton = document.getElementById("memory-sound");
     var symbols = ["✦", "⌘", "◒", "△", "♧", "↗", "◇", "☼", "S", "◉", "⊙", "✧"];
     var cards = [];
+    var deckOrder = [];
+    var deckPairCount = 0;
     var flipped = [];
     var moves = 0;
     var matches = 0;
     var locked = false;
     var finished = false;
     var mismatchTimer = 0;
+    var clockTimer = 0;
+    var timerStartedAt = 0;
+    var elapsedSeconds = 0;
+    var challengeMode = false;
+    var timeLimit = 0;
+    var audioTimers = [];
+
+    function pairCount() {
+      return { easy: 6, medium: 8, hard: 10, expert: 12 }[difficulty.value] || 8;
+    }
+
+    function challengeDuration() {
+      return Math.max(60, 150 - pairCount() * 5);
+    }
+
+    function formatTime(seconds) {
+      var safeSeconds = Math.max(0, Math.floor(seconds));
+      return String(Math.floor(safeSeconds / 60)).padStart(2, "0") + ":" + String(safeSeconds % 60).padStart(2, "0");
+    }
 
     function roundScore() {
-      var pairs = cards.length / 2;
-      return Math.max(100, pairs * 200 - Math.max(0, moves - pairs * 2) * 12);
+      if (!matches) return 0;
+      var accuracyBonus = Math.max(0, matches * 2 - moves) * 18;
+      var timeBonus = Math.max(0, (challengeMode ? timeLimit : 60) - elapsedSeconds) * 2;
+      return matches * 180 + accuracyBonus + timeBonus;
     }
 
     function renderCards() {
-      board.style.setProperty("--memory-columns", difficulty.value === "easy" ? "3" : difficulty.value === "sharp" ? "6" : "4");
-      board.innerHTML = cards.map(function (card, index) {
+      var columns = { easy: 3, medium: 4, hard: 5, expert: 6 }[difficulty.value] || 4;
+      board.style.setProperty("--memory-columns", String(columns));
+      var markup = cards.map(function (card, index) {
         var exposed = card.open || card.matched;
-        return '<button class="memory-card' + (card.open ? " is-revealed" : "") + (card.matched ? " is-matched" : "") + '" type="button" data-card-index="' + index + '" aria-label="' + (card.matched ? "Matched " + card.value : exposed ? "Card " + (index + 1) + ": " + card.value : "Reveal card " + (index + 1)) + '" aria-pressed="' + String(exposed) + '"' + (card.matched || finished ? " disabled" : "") + '>' + (exposed ? card.value : "") + '</button>';
+        var sparks = card.justMatched ? '<span class="memory-card-sparks" aria-hidden="true"><i>✦</i><i>✦</i><i>·</i></span>' : "";
+        return '<button class="memory-card' + (card.open ? " is-revealed" : "") + (card.matched ? " is-matched" : "") + '" type="button" data-card-index="' + index + '" data-back="' + index % 4 + '" aria-label="' + (card.matched ? "Matched " + card.value : exposed ? "Card " + (index + 1) + ": " + card.value : "Reveal card " + (index + 1)) + '" aria-pressed="' + String(exposed) + '"' + (card.matched || finished ? " disabled" : "") + '><span class="memory-card-face" aria-hidden="true">' + (exposed ? card.value : "") + '</span>' + sparks + '</button>';
       }).join("");
+      cards.forEach(function (card) { card.justMatched = false; });
+      board.innerHTML = markup;
       movesLabel.textContent = String(moves);
-      pairsLabel.textContent = matches + " / " + cards.length / 2;
+      pairsLabel.textContent = matches + " / " + pairCount();
       scoreLabel.textContent = matches ? roundScore().toLocaleString() : "0";
     }
 
-    function startRound() {
+    function updateClock() {
+      if (!timerStartedAt || finished) return;
+      elapsedSeconds = Math.floor((Date.now() - timerStartedAt) / 1000);
+      var remaining = challengeMode ? Math.max(0, timeLimit - elapsedSeconds) : elapsedSeconds;
+      timeLabel.textContent = formatTime(remaining);
+      timeLabel.classList.toggle("is-urgent", challengeMode && remaining <= 10);
+      if (challengeMode && remaining === 0) timeoutRound();
+    }
+
+    function stopClock() {
+      if (clockTimer) window.clearInterval(clockTimer);
+      clockTimer = 0;
+      if (timerStartedAt) elapsedSeconds = Math.floor((Date.now() - timerStartedAt) / 1000);
+      var remaining = challengeMode ? Math.max(0, timeLimit - elapsedSeconds) : elapsedSeconds;
+      timeLabel.textContent = formatTime(remaining);
+      timeLabel.classList.toggle("is-urgent", challengeMode && remaining <= 10);
+    }
+
+    function startClock() {
+      if (timerStartedAt || finished) return;
+      timerStartedAt = Date.now();
+      timeLabel.textContent = challengeMode ? formatTime(timeLimit) : "00:00";
+      clockTimer = window.setInterval(updateClock, 250);
+    }
+
+    function starRating() {
+      var accuracy = pairCount() / Math.max(1, moves);
+      if (accuracy >= 0.88 && elapsedSeconds <= (challengeMode ? timeLimit * 0.55 : pairCount() * 10)) return 3;
+      if (accuracy >= 0.62) return 2;
+      return 1;
+    }
+
+    function playVictoryFanfare() {
+      stopMusic();
+      [523, 659, 784, 1047].forEach(function (frequency, index) {
+        audioTimers.push(window.setTimeout(function () {
+          tone(frequency, 0.22, "sine", 0.04);
+        }, index * 115));
+      });
+    }
+
+    function clearAudioTimers() {
+      audioTimers.forEach(function (timer) { window.clearTimeout(timer); });
+      audioTimers = [];
+    }
+
+    function showRoundResult(kind, score, stars) {
+      var won = kind === "won";
+      var starText = stars ? "★".repeat(stars) + "☆".repeat(3 - stars) : "No stars this time";
+      result.innerHTML = '<div class="game-result-banner memory-result-card"><img src="Golden-Eared%20Elephant%20Mascot.png" alt=""><span class="memory-result-copy"><span class="section-kicker">' + (won ? "ROUND COMPLETE" : "TIME CHALLENGE") + '</span><strong>' + (won ? "Beautifully matched." : "Time is up.") + '</strong><span class="memory-star-rating" aria-label="' + (stars ? stars + (stars === 1 ? " star" : " stars") : "No stars") + '">' + starText + '</span><small>' + (won ? moves + " moves · " + formatTime(elapsedSeconds) + " · " : matches + " pairs found · ") + score.toLocaleString() + ' points</small></span><button type="button" data-memory-again>' + (won ? "Play again" : "Try again") + ' →</button></div>';
+      result.querySelector("[data-memory-again]").addEventListener("click", function () { startRound(true); });
+    }
+
+    function timeoutRound() {
+      if (finished) return;
+      finished = true;
       window.clearTimeout(mismatchTimer);
-      var pairs = difficulty.value === "easy" ? 6 : difficulty.value === "sharp" ? 12 : 8;
-      var chosen = symbols.slice(0, pairs);
-      cards = chosen.concat(chosen).map(function (value, index) { return { value: value, id: index, open: false, matched: false }; });
-      for (var i = cards.length - 1; i > 0; i--) {
-        var swap = Math.floor(Math.random() * (i + 1));
-        var item = cards[i]; cards[i] = cards[swap]; cards[swap] = item;
+      cards.forEach(function (card) { if (!card.matched) card.open = false; });
+      flipped = [];
+      stopClock();
+      var score = roundScore();
+      recordRound("memory-match", score, { won: false, moves: moves, time: elapsedSeconds, stars: 0 });
+      showRoundResult("timeout", score, 0);
+      renderCards();
+    }
+
+    function startRound(shouldShuffle) {
+      window.clearTimeout(mismatchTimer);
+      clearAudioTimers();
+      if (clockTimer) window.clearInterval(clockTimer);
+      clockTimer = 0;
+      timerStartedAt = 0;
+      elapsedSeconds = 0;
+      var pairs = pairCount();
+      if (shouldShuffle || deckPairCount !== pairs) {
+        var chosen = symbols.slice(0, pairs);
+        deckOrder = chosen.concat(chosen);
+        for (var i = deckOrder.length - 1; i > 0; i--) {
+          var swap = Math.floor(Math.random() * (i + 1));
+          var item = deckOrder[i]; deckOrder[i] = deckOrder[swap]; deckOrder[swap] = item;
+        }
+        deckPairCount = pairs;
       }
+      cards = deckOrder.map(function (value) { return { value: value, open: false, matched: false, justMatched: false }; });
       flipped = [];
       moves = 0;
       matches = 0;
       locked = false;
       finished = false;
+      timeLimit = challengeDuration();
+      timeLabel.textContent = challengeMode ? formatTime(timeLimit) : "00:00";
+      timeLabel.classList.remove("is-urgent");
       result.innerHTML = "";
       renderCards();
+      if (musicEnabled) startMusic();
     }
 
     function finishRound() {
+      if (challengeMode && timerStartedAt && (Date.now() - timerStartedAt) / 1000 >= timeLimit) {
+        timeoutRound();
+        return;
+      }
       finished = true;
+      stopClock();
       var score = roundScore();
-      recordRound("memory-match", score, { won: true, moves: moves });
-      result.innerHTML = '<div class="game-result-banner"><img src="Golden-Eared%20Elephant%20Mascot.png" alt=""><span>All pairs found in ' + moves + ' moves. Vara says, “Your memory is magnificent.” +' + score.toLocaleString() + ' points</span></div>';
+      var stars = starRating();
+      recordRound("memory-match", score, { won: true, moves: moves, time: elapsedSeconds, stars: stars, timed: challengeMode });
+      playVictoryFanfare();
+      showRoundResult("won", score, stars);
       updateChallenge("memory-match", 1);
-      renderCards();
     }
 
     board.addEventListener("click", function (event) {
@@ -775,6 +1116,7 @@
       var index = Number(button.getAttribute("data-card-index"));
       var card = cards[index];
       if (!card || card.open || card.matched) return;
+      startClock();
       card.open = true;
       flipped.push(index);
       tone(480 + index * 13, 0.08, "sine", 0.025);
@@ -784,18 +1126,23 @@
         if (first.value === second.value) {
           first.matched = true;
           second.matched = true;
+          first.justMatched = true;
+          second.justMatched = true;
           matches += 1;
           flipped = [];
           tone(760, 0.15, "sine", 0.035);
+          audioTimers.push(window.setTimeout(function () { tone(960, 0.18, "sine", 0.025); }, 70));
           renderCards();
           if (matches === cards.length / 2) finishRound();
         } else {
           locked = true;
           renderCards();
+          tone(210, 0.18, "triangle", 0.035);
           mismatchTimer = window.setTimeout(function () {
             flipped.forEach(function (cardIndex) { cards[cardIndex].open = false; });
             flipped = [];
             locked = false;
+            mismatchTimer = 0;
             renderCards();
           }, 700);
           return;
@@ -803,11 +1150,39 @@
       }
       renderCards();
     });
-    document.getElementById("memory-restart").addEventListener("click", startRound);
-    difficulty.addEventListener("change", startRound);
-    startRound();
+    shuffleButton.addEventListener("click", function () { startRound(true); });
+    restartButton.addEventListener("click", function () { startRound(false); });
+    difficulty.addEventListener("change", function () { startRound(true); });
+    challengeButton.addEventListener("click", function () {
+      challengeMode = !challengeMode;
+      challengeButton.setAttribute("aria-pressed", String(challengeMode));
+      challengeButton.textContent = challengeMode ? "◷ Timed challenge on" : "◷ Timed challenge";
+      startRound(false);
+    });
+    musicButton.addEventListener("click", function () {
+      musicEnabled = !musicEnabled;
+      if (musicEnabled && !audio()) {
+        musicEnabled = false;
+        showToast("Background music needs Web Audio support in this browser.");
+      } else if (musicEnabled) startMusic();
+      else stopMusic();
+      musicButton.textContent = musicEnabled ? "♫ Music on" : "♫ Music off";
+      musicButton.setAttribute("aria-pressed", String(musicEnabled));
+    });
+    soundButton.addEventListener("click", function () {
+      effectsEnabled = !effectsEnabled;
+      soundButton.textContent = effectsEnabled ? "♪ Sound on" : "♪ Sound off";
+      soundButton.setAttribute("aria-pressed", String(effectsEnabled));
+      if (effectsEnabled) tone(660, 0.1, "sine", 0.04);
+    });
+    startRound(true);
 
-    return function () { window.clearTimeout(mismatchTimer); };
+    return function () {
+      window.clearTimeout(mismatchTimer);
+      if (clockTimer) window.clearInterval(clockTimer);
+      clearAudioTimers();
+      stopMusic();
+    };
   }
 
   function mount2048() {
@@ -824,6 +1199,8 @@
     var roundRecorded = false;
     var touchStart = null;
     var cleaned = false;
+    var spawnedTiles = [];
+    var mergedTiles = [];
 
     function emptyBoard() {
       return Array.from({ length: 4 }, function () { return [0, 0, 0, 0]; });
@@ -839,6 +1216,7 @@
       if (!empty.length) return;
       var spot = empty[Math.floor(Math.random() * empty.length)];
       board[spot[0]][spot[1]] = Math.random() < 0.9 ? 2 : 4;
+      spawnedTiles.push(spot[0] + "-" + spot[1]);
     }
 
     function largestTile() {
@@ -848,9 +1226,13 @@
     function renderBoard() {
       boardElement.innerHTML = board.map(function (row, rowIndex) {
         return row.map(function (value, columnIndex) {
-          return '<div class="grid2048-cell' + (value ? " tile-" + value : "") + '" role="gridcell" aria-label="' + (value || "empty") + '" data-position="' + rowIndex + "-" + columnIndex + '">' + (value || "") + '</div>';
+          var position = rowIndex + "-" + columnIndex;
+          var motionClass = (spawnedTiles.indexOf(position) !== -1 ? " is-new" : "") + (mergedTiles.indexOf(position) !== -1 ? " is-merged" : "");
+          return '<div class="grid2048-cell' + (value ? " tile-" + value : "") + motionClass + '" role="gridcell" aria-label="' + (value || "empty") + '" data-position="' + position + '">' + (value || "") + '</div>';
         }).join("");
       }).join("");
+      spawnedTiles = [];
+      mergedTiles = [];
       scoreElement.textContent = score.toLocaleString();
       var best = Math.max(gameProgress("2048").best || 0, score);
       bestElement.textContent = best.toLocaleString();
@@ -901,6 +1283,8 @@
       undo = null;
       won = false;
       roundRecorded = false;
+      spawnedTiles = [];
+      mergedTiles = [];
       overlay.hidden = true;
       addTile();
       addTile();
@@ -912,6 +1296,7 @@
       var next = emptyBoard();
       var changed = false;
       var gained = 0;
+      mergedTiles = [];
       for (var line = 0; line < 4; line++) {
         var positions = [];
         for (var offset = 0; offset < 4; offset++) {
@@ -925,6 +1310,7 @@
         for (var index = 0; index < values.length; index++) {
           if (values[index] === values[index + 1]) {
             var doubled = values[index] * 2;
+            mergedTiles.push(positions[merged.length][0] + "-" + positions[merged.length][1]);
             merged.push(doubled);
             gained += doubled;
             index += 1;
