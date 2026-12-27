@@ -255,6 +255,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;margin
 /* CASE STUDIES */
 #cases{background:var(--dark)}
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.case-grid-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cc{background:var(--dark-3);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s}
 .cc:hover{transform:translateY(-6px);border-color:rgba(41,121,255,.4)}
 .cc-hdr{padding:28px 28px 20px;border-bottom:1px solid var(--border)}
@@ -407,6 +408,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:60px 0 
 .why-lay,.ab-lay,.con-lay,.faq-lay{grid-template-columns:1fr}
 .why-vis{display:none}
 .port-grid,.blog-grid,.case-grid{grid-template-columns:1fr}
+.case-grid-projects{grid-template-columns:1fr}
 .pc.feat,.bc.feat{grid-column:span 1}
 .sec-grid,.tech-cats{grid-template-columns:1fr 1fr}
 .t-grid{grid-template-columns:1fr}
@@ -576,6 +578,16 @@ nav{background:rgba(243,240,232,.94)!important;border-bottom-color:var(--border)
 .pt.bg3{background:linear-gradient(145deg,#eee3d9,#f8f2e9)!important}
 .pt.bg4{background:linear-gradient(145deg,#e6e3dc,#f6f0e4)!important}
 .pt.bg5{background:linear-gradient(145deg,#eadfca,#f7f1e5)!important}
+.sorcia-project-image{background:#f4f0e7!important}
+.sorcia-project-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:left 28%}
+.blackman-project-image{background:#153e2a!important}
+.blackman-project-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.sorcia-link{display:inline-flex;align-items:center;gap:6px;margin-top:15px;color:var(--gold);font-size:12px;font-weight:700;text-decoration:none}
+.sorcia-link:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.sorcia-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cc-sorcia-image,.cc-blackman-image{display:block;width:100%;height:148px;object-fit:cover;border-bottom:1px solid var(--border)}
+.cc-sorcia-image{object-position:center 30%}
+.cc-blackman-image{object-position:center 24%}
 .school-preview{
   width:min(84%,560px);
   height:178px;
