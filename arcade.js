@@ -1401,6 +1401,52 @@
     }
   });
 
+  function initArcadeScrollStory() {
+    var hero = document.querySelector(".arcade-hero");
+    var stage = hero && hero.querySelector(".arcade-hero-sticky");
+    var caption = document.getElementById("arcade-scene-caption");
+    if (!hero || !stage) return;
+
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var framePending = false;
+    function updateScene() {
+      framePending = false;
+      if (homeView.hidden) return;
+
+      var travel = hero.offsetHeight - stage.clientHeight;
+      var progress = reducedMotion.matches ? 1 : travel > 0
+        ? Math.max(0, Math.min(1, (window.scrollY - hero.offsetTop) / travel))
+        : 1;
+      var dropDistance = Math.min(stage.clientHeight * 0.4, 360) * progress;
+
+      hero.style.setProperty("--scene-progress", progress.toFixed(3));
+      hero.style.setProperty("--fall-distance", dropDistance.toFixed(1) + "px");
+      hero.style.setProperty("--fall-tilt", (12 * (1 - progress)).toFixed(1) + "deg");
+      hero.style.setProperty("--fall-pitch", (18 * (1 - progress)).toFixed(1) + "deg");
+      hero.style.setProperty("--sun-drift", (-28 * progress).toFixed(1) + "px");
+      hero.style.setProperty("--ridge-back-shift", (-58 * progress).toFixed(1) + "px");
+      hero.style.setProperty("--ridge-front-shift", (-35 * progress).toFixed(1) + "px");
+      hero.style.setProperty("--shadow-scale", (0.42 + progress * 0.58).toFixed(3));
+      hero.style.setProperty("--shadow-opacity", (0.2 + progress * 0.58).toFixed(3));
+      hero.style.setProperty("--coin-one-fall", (dropDistance * 0.76).toFixed(1) + "px");
+      hero.style.setProperty("--coin-two-fall", (dropDistance * 0.58).toFixed(1) + "px");
+      hero.style.setProperty("--token-one-fall", (dropDistance * 0.9).toFixed(1) + "px");
+      hero.style.setProperty("--token-two-fall", (dropDistance * 0.68).toFixed(1) + "px");
+      if (caption) caption.textContent = progress > 0.88 ? "VARA HAS LANDED · PICK A GAME" : "SCROLL TO DROP VARA IN";
+    }
+
+    function scheduleSceneUpdate() {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(updateScene);
+    }
+
+    window.addEventListener("scroll", scheduleSceneUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSceneUpdate);
+    updateScene();
+  }
+
+  initArcadeScrollStory();
   renderProfile();
   renderHighScores();
   renderGameBests();

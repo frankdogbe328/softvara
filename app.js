@@ -528,7 +528,7 @@
       }
     });
   }, { threshold: 0.08 });
-  document.querySelectorAll(".svc-card,.secc,.pc,.t-card,.wp,.tc,.bc,.pr-card,.lp,.cc,.tech-cat").forEach(function(el) {
+  document.querySelectorAll(".svc-card,.secc,.pc,.t-card,.wp,.tc,.bc,.pr-card,.lp,.case-story,.tech-cat").forEach(function(el) {
     el.style.opacity = "0";
     el.style.transform = "translateY(24px)";
     el.style.transition = "opacity 0.6s ease, transform 0.6s ease";

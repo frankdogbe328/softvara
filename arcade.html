@@ -53,50 +53,40 @@
 
 <main id="arcade-app">
   <div id="arcade-home">
-    <section class="arcade-hero">
-      <div class="arcade-hero-grid">
-        <div class="arcade-hero-copy">
-          <span class="arcade-eyebrow"><span class="arcade-live-dot"></span> VARA'S GAME ROOM · OPEN NOW</span>
-          <h1>VARA<br><span>ARCADE</span></h1>
-          <p class="arcade-tagline">Run. Match. Merge. Play again.</p>
-          <p class="arcade-intro">Race with Vara in Elephant Run, flip matching pairs, or build your way to 2048. Three free games, ready to play right here.</p>
-          <a class="arcade-primary-link" href="#game-library">Browse all 3 games <span aria-hidden="true">↘</span></a>
-          <div class="arcade-hero-meta"><span><i></i> 3 games, free to play</span><span><i></i> No sign-up or downloads</span></div>
+    <section class="arcade-hero" aria-labelledby="arcade-hero-title">
+      <div class="arcade-hero-sticky">
+        <div class="arcade-world" aria-hidden="true">
+          <div class="arcade-world-dawn"></div>
+          <div class="arcade-world-sun"></div>
+          <div class="arcade-world-ridge arcade-world-ridge-back"></div>
+          <div class="arcade-world-ridge arcade-world-ridge-front"></div>
+          <div class="arcade-world-platform"></div>
+          <div class="arcade-world-shadow"></div>
+          <span class="arcade-world-coin arcade-world-coin-one">S</span>
+          <span class="arcade-world-coin arcade-world-coin-two">S</span>
+          <span class="arcade-world-token arcade-world-token-one">2</span>
+          <span class="arcade-world-token arcade-world-token-two">8</span>
+          <div class="arcade-falling-vara"><img src="arcade-vara-cutout.webp" alt="" fetchpriority="high"></div>
         </div>
-        <div class="arcade-mascot-scene" role="group" aria-label="Choose a game in Vara Arcade">
-          <div class="arcade-game-menu">
-            <div class="arcade-game-menu-head">
-              <div><span class="section-kicker">PICK YOUR FIRST GAME</span><strong>Vara's game room</strong></div>
-              <span class="arcade-open-pill"><i></i> 03 READY</span>
+        <div class="arcade-hero-grid">
+          <div class="arcade-hero-copy">
+            <span class="arcade-eyebrow"><span class="arcade-live-dot"></span> VARA ARCADE · OPEN NOW</span>
+            <h1 id="arcade-hero-title">Come play<br><span>with Vara.</span></h1>
+            <p class="arcade-tagline">Run. Match. Merge. Repeat.</p>
+            <p class="arcade-intro">Three little games, one curious elephant. Jump into a quick round — no sign-up, no downloads, just play.</p>
+            <div class="arcade-game-picks" role="group" aria-label="Choose a game">
+              <button class="arcade-pick arcade-pick-run" type="button" data-launch-game="elephant-run"><span class="arcade-pick-number">01</span><span class="arcade-pick-copy"><strong>Run</strong><small>Elephant Run</small></span><span class="arcade-pick-arrow" aria-hidden="true">↗</span></button>
+              <button class="arcade-pick arcade-pick-memory" type="button" data-launch-game="memory-match"><span class="arcade-pick-number">02</span><span class="arcade-pick-copy"><strong>Match</strong><small>Memory Match</small></span><span class="arcade-pick-arrow" aria-hidden="true">↗</span></button>
+              <button class="arcade-pick arcade-pick-merge" type="button" data-launch-game="2048"><span class="arcade-pick-number">03</span><span class="arcade-pick-copy"><strong>Merge</strong><small>2048</small></span><span class="arcade-pick-arrow" aria-hidden="true">↗</span></button>
             </div>
-            <button class="arcade-featured-game" type="button" data-launch-game="elephant-run" aria-label="Play Elephant Run">
-              <span class="arcade-run-preview" aria-hidden="true">
-                <span class="arcade-run-sun"></span><span class="arcade-run-hill arcade-run-hill-back"></span><span class="arcade-run-hill arcade-run-hill-front"></span>
-                <span class="arcade-run-coin">S</span><img src="Golden-Eared%20Elephant%20Mascot.png" alt="" fetchpriority="high">
-                <span class="arcade-run-road"><i></i></span><span class="arcade-run-tag">01 · SIGNATURE RUN</span>
-              </span>
-              <span class="arcade-featured-copy"><small>ENDLESS RUNNER</small><strong>Elephant Run</strong><span>Jump hurdles. Grab coins.</span><b>PLAY NOW <i aria-hidden="true">↗</i></b></span>
-            </button>
-            <div class="arcade-mini-game-grid">
-              <button class="arcade-mini-game" type="button" data-launch-game="memory-match" aria-label="Play Memory Match">
-                <span class="arcade-mini-art arcade-memory-art" aria-hidden="true"><i>✦</i><i>?</i><i>?</i><i>✦</i></span>
-                <span class="arcade-mini-copy"><small>02 · PUZZLE</small><strong>Memory Match</strong><span>Find the pairs</span></span>
-                <b aria-hidden="true">↗</b>
-              </button>
-              <button class="arcade-mini-game" type="button" data-launch-game="2048" aria-label="Play 2048">
-                <span class="arcade-mini-art arcade-2048-art" aria-hidden="true"><i>2</i><i>4</i><i>8</i><i>16</i></span>
-                <span class="arcade-mini-copy"><small>03 · PUZZLE</small><strong>2048</strong><span>Build the big tile</span></span>
-                <b aria-hidden="true">↗</b>
-              </button>
-            </div>
-            <div class="arcade-game-menu-foot"><span>FREE TO PLAY</span><span>NO DOWNLOADS · JUST PRESS PLAY</span></div>
+            <div class="arcade-hero-meta"><span><i></i> Free to play</span><span><i></i> Progress saved on this device</span></div>
           </div>
         </div>
+        <a class="arcade-scroll-cue" href="#arcade-progress"><span class="arcade-scroll-cue-line"></span><span id="arcade-scene-caption">SCROLL TO DROP VARA IN</span><span class="arcade-scroll-arrow" aria-hidden="true">↓</span></a>
       </div>
-      <div class="arcade-hero-bottom" aria-hidden="true"><span>01 — RUN WITH VARA</span><span>02 — MATCH THE CARDS</span><span>03 — BUILD TO 2048</span></div>
     </section>
 
-    <section class="arcade-playerbar" aria-label="Your arcade progress">
+    <section class="arcade-playerbar" id="arcade-progress" aria-label="Your arcade progress">
       <div class="playerbar-welcome">
         <span class="player-avatar"><img src="Golden-Eared%20Elephant%20Mascot.png" alt=""></span>
         <span><strong>Your player card</strong><small>Guest player · saved on this device</small></span>
